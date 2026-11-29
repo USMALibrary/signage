@@ -1,11 +1,11 @@
 {
-  "updated": "2026-11-28T18:15:57.374926+00:00",
-  "asOfDate": "2026-11-27",
-  "yesterday": 41,
+  "updated": "2026-11-29T18:43:47.388359+00:00",
+  "asOfDate": "2026-11-28",
+  "yesterday": 37,
   "month": {
     "label": "November 2026",
-    "total": 2868,
-    "days": 19
+    "total": 2905,
+    "days": 20
   },
   "daily": [
     {
@@ -102,6 +102,11 @@
       "date": "2026-11-27",
       "dateDisplay": "Nov 27",
       "count": 41
+    },
+    {
+      "date": "2026-11-28",
+      "dateDisplay": "Nov 28",
+      "count": 37
     }
   ]
 }
