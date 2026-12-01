@@ -1,18 +1,13 @@
 ﻿{
-    "updated":  "2026-12-01T04:45:01Z",
+    "updated":  "2026-12-01T05:00:05Z",
     "today":  {
                   "open":  0,
-                  "completed":  1,
+                  "completed":  0,
                   "noPatron":  0,
                   "autoClosed":  0,
-                  "total":  1
+                  "total":  0
               },
     "recent":  [
-                   {
-                       "time":  "2026-11-30T23:33:34Z",
-                       "type":  "General question",
-                       "status":  "Completed",
-                       "state":  "done"
-                   }
+
                ]
 }
