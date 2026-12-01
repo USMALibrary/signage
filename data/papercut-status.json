@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T04:57:37Z",
+  "updated": "2026-12-01T05:07:37Z",
   "pagesLast60Min": 0,
   "printers": [
     {
@@ -118,7 +118,7 @@
     },
     {
       "name": "wppss6print\\WPPRLIBRES",
-      "status": "ERROR",
+      "status": "OK",
       "detail": null,
       "heldJobsCount": 0
     },
