@@ -1,8 +1,152 @@
 {
-  "updated": "2026-11-30T23:18:40.441969+00:00",
-  "date": "2026-11-30",
+  "updated": "2026-12-01T11:55:11.110967+00:00",
+  "date": "2026-12-01",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 0,
-  "bookings": []
+  "count": 13,
+  "bookings": [
+    {
+      "room": "JH 514 (Class of 1985)",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-01T07:15:00-05:00",
+      "to": "2026-12-01T10:30:00-05:00",
+      "fromDisplay": "7:15 AM",
+      "toDisplay": "10:30 AM",
+      "title": "National Security Council Exercise (American Politics)",
+      "nickname": "National Security Council Exercise (American Politics)",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 513",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-01T09:00:00-05:00",
+      "to": "2026-12-01T12:00:00-05:00",
+      "fromDisplay": "9:00 AM",
+      "toDisplay": "12:00 PM",
+      "title": "SE Capstone Meeting",
+      "nickname": "SE Capstone Meeting",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 401/402/403",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-01T09:30:00-05:00",
+      "to": "2026-12-01T11:50:00-05:00",
+      "fromDisplay": "9:30 AM",
+      "toDisplay": "11:50 AM",
+      "title": "EV490 - Preparation for Final Briefs",
+      "nickname": "EV490 - Preparation for Final Briefs",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 414",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-01T09:30:00-05:00",
+      "to": "2026-12-01T11:30:00-05:00",
+      "fromDisplay": "9:30 AM",
+      "toDisplay": "11:30 AM",
+      "title": "EV490 - Preparation for Final Briefs",
+      "nickname": "EV490 - Preparation for Final Briefs",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 423",
+      "category": "Classrooms",
+      "from": "2026-12-01T09:30:00-05:00",
+      "to": "2026-12-01T11:50:00-05:00",
+      "fromDisplay": "9:30 AM",
+      "toDisplay": "11:50 AM",
+      "title": "EV490 - Preparation for Final Briefs",
+      "nickname": "EV490 - Preparation for Final Briefs",
+      "status": "Confirmed"
+    },
+    {
+      "room": "JH 302",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-01T12:30:00-05:00",
+      "to": "2026-12-01T14:45:00-05:00",
+      "fromDisplay": "12:30 PM",
+      "toDisplay": "2:45 PM",
+      "title": "HWS498",
+      "nickname": "HWS498",
+      "status": "Mediated Tentative"
+    },
+    {
+      "room": "JH 303",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-01T12:30:00-05:00",
+      "to": "2026-12-01T14:45:00-05:00",
+      "fromDisplay": "12:30 PM",
+      "toDisplay": "2:45 PM",
+      "title": "HI498 Seminar",
+      "nickname": "HI498 Seminar",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 414",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-01T12:30:00-05:00",
+      "to": "2026-12-01T14:45:00-05:00",
+      "fromDisplay": "12:30 PM",
+      "toDisplay": "2:45 PM",
+      "title": "HWS498",
+      "nickname": "HWS498",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 513",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-01T12:30:00-05:00",
+      "to": "2026-12-01T14:45:00-05:00",
+      "fromDisplay": "12:30 PM",
+      "toDisplay": "2:45 PM",
+      "title": "HI498 Seminar",
+      "nickname": "HI498 Seminar",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 514 (Class of 1985)",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-01T12:30:00-05:00",
+      "to": "2026-12-01T14:30:00-05:00",
+      "fromDisplay": "12:30 PM",
+      "toDisplay": "2:30 PM",
+      "title": "SE450 Briefings",
+      "nickname": "SE450 Briefings",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 301 (Class of 1976)",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-01T12:45:00-05:00",
+      "to": "2026-12-01T14:45:00-05:00",
+      "fromDisplay": "12:45 PM",
+      "toDisplay": "2:45 PM",
+      "title": "HWS498",
+      "nickname": "HWS498",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 314C",
+      "category": "Library Staff Rooms",
+      "from": "2026-12-01T13:00:00-05:00",
+      "to": "2026-12-01T14:00:00-05:00",
+      "fromDisplay": "1:00 PM",
+      "toDisplay": "2:00 PM",
+      "title": "Leadership Meeting",
+      "nickname": "Leadership Meeting",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 401 (Class of 1994)",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-01T13:30:00-05:00",
+      "to": "2026-12-01T15:30:00-05:00",
+      "fromDisplay": "1:30 PM",
+      "toDisplay": "3:30 PM",
+      "title": "MHM Committee Meeting",
+      "nickname": "MHM Committee Meeting",
+      "status": "Mediated Approved"
+    }
+  ]
 }
