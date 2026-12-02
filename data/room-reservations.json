@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-02T10:42:35.513560+00:00",
+  "updated": "2026-12-02T21:34:16.209625+00:00",
   "date": "2026-12-02",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 8,
+  "count": 10,
   "bookings": [
     {
       "room": "JH 514 (Class of 1985)",
@@ -26,6 +26,17 @@
       "title": "",
       "nickname": "",
       "status": "Confirmed"
+    },
+    {
+      "room": "JH 502 (COL Kerry K. Pierce)",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-02T09:45:00-05:00",
+      "to": "2026-12-02T11:00:00-05:00",
+      "fromDisplay": "9:45 AM",
+      "toDisplay": "11:00 AM",
+      "title": "Infantry Commandant Work Space",
+      "nickname": "Infantry Commandant Work Space",
+      "status": "Mediated Approved"
     },
     {
       "room": "JH 401 (Class of 1994)",
@@ -80,6 +91,17 @@
       "toDisplay": "4:00 PM",
       "title": "Communications Class with Dr. Frank Luntz",
       "nickname": "Communications Class with Dr. Frank Luntz",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 403",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-02T14:30:00-05:00",
+      "to": "2026-12-02T16:30:00-05:00",
+      "fromDisplay": "2:30 PM",
+      "toDisplay": "4:30 PM",
+      "title": "Armor CMDT Engagement Space",
+      "nickname": "Armor CMDT Engagement Space",
       "status": "Mediated Approved"
     },
     {
