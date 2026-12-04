@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-04T08:16:09.884973+00:00",
+  "updated": "2026-12-04T18:56:44.166471+00:00",
   "date": "2026-12-04",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 9,
+  "count": 10,
   "bookings": [
     {
       "room": "JH 401/402/403",
@@ -47,6 +47,17 @@
       "toDisplay": "12:00 PM",
       "title": "PDR Counseling",
       "nickname": "PDR Counseling",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 514 (Class of 1985)",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-04T11:00:00-05:00",
+      "to": "2026-12-04T12:00:00-05:00",
+      "fromDisplay": "11:00 AM",
+      "toDisplay": "12:00 PM",
+      "title": "Rehearsal - United States Tennis Association Briefing",
+      "nickname": "Rehearsal - United States Tennis Association Briefing",
       "status": "Mediated Approved"
     },
     {
