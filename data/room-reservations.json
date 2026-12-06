@@ -1,8 +1,20 @@
 {
-  "updated": "2026-12-05T18:43:55.562726+00:00",
-  "date": "2026-12-05",
+  "updated": "2026-12-06T00:37:32.791989+00:00",
+  "date": "2026-12-06",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 0,
-  "bookings": []
+  "count": 1,
+  "bookings": [
+    {
+      "room": "JH 613 Haig Room Only",
+      "category": "Sixth Floor & Haig Room",
+      "from": "2026-12-06T14:00:00-05:00",
+      "to": "2026-12-06T19:00:00-05:00",
+      "fromDisplay": "2:00 PM",
+      "toDisplay": "7:00 PM",
+      "title": "Piano Mentorship Program",
+      "nickname": "Piano Mentorship Program",
+      "status": "Mediated Approved"
+    }
+  ]
 }
