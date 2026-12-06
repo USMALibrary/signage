@@ -1,10 +1,21 @@
 {
-  "updated": "2026-12-06T00:37:32.791989+00:00",
+  "updated": "2026-12-06T07:19:57.122137+00:00",
   "date": "2026-12-06",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 1,
+  "count": 2,
   "bookings": [
+    {
+      "room": "JH 303",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-06T14:00:00-05:00",
+      "to": "2026-12-06T18:00:00-05:00",
+      "fromDisplay": "2:00 PM",
+      "toDisplay": "6:00 PM",
+      "title": "MS100 Brief",
+      "nickname": "MS100 Brief",
+      "status": "Mediated Tentative"
+    },
     {
       "room": "JH 613 Haig Room Only",
       "category": "Sixth Floor & Haig Room",
