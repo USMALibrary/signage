@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-05T01:42:44.217257+00:00",
+  "updated": "2026-12-07T07:51:19.089419+00:00",
   "calendarId": 20048,
   "today": {
-    "date": "2026-12-05",
+    "date": "2026-12-07",
     "count": 0,
     "sessions": [],
     "next": {
       "title": "EN101 - ASC Instruction (Brown)(Susan)(JH431A)",
       "time": "7:40 AM",
       "date": "2026-12-08",
-      "dateDisplay": "Tue Dec 8",
+      "dateDisplay": "Tomorrow",
       "status": "upcoming"
     }
   },
   "thisWeek": {
-    "startDate": "2026-11-30",
-    "count": 0
+    "startDate": "2026-12-07",
+    "count": 1
   },
   "semester": {
     "label": "Fall 2026",
