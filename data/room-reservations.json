@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-07T07:54:31.710332+00:00",
+  "updated": "2026-12-07T23:45:46.470047+00:00",
   "date": "2026-12-07",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 9,
+  "count": 15,
   "bookings": [
     {
       "room": "JH 514 (Class of 1985)",
@@ -58,7 +58,18 @@
       "toDisplay": "12:00 PM",
       "title": "End of the year meetings",
       "nickname": "End of the year meetings",
-      "status": "Mediated Tentative"
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 502 (COL Kerry K. Pierce)",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-07T10:00:00-05:00",
+      "to": "2026-12-07T11:30:00-05:00",
+      "fromDisplay": "10:00 AM",
+      "toDisplay": "11:30 AM",
+      "title": "AI",
+      "nickname": "AI",
+      "status": "Mediated Approved"
     },
     {
       "room": "JH 303",
@@ -69,6 +80,28 @@
       "toDisplay": "4:00 PM",
       "title": "WPR Make-Up",
       "nickname": "WPR Make-Up",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 503",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-07T13:00:00-05:00",
+      "to": "2026-12-07T14:15:00-05:00",
+      "fromDisplay": "1:00 PM",
+      "toDisplay": "2:15 PM",
+      "title": "DELPHI Class/Meeting",
+      "nickname": "DELPHI Class/Meeting",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 302",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-07T13:30:00-05:00",
+      "to": "2026-12-07T15:30:00-05:00",
+      "fromDisplay": "1:30 PM",
+      "toDisplay": "3:30 PM",
+      "title": "AI",
+      "nickname": "AI",
       "status": "Mediated Approved"
     },
     {
@@ -83,6 +116,17 @@
       "status": "Mediated Approved"
     },
     {
+      "room": "JH 414",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-07T14:00:00-05:00",
+      "to": "2026-12-07T15:30:00-05:00",
+      "fromDisplay": "2:00 PM",
+      "toDisplay": "3:30 PM",
+      "title": "EECS Class/Meeting",
+      "nickname": "EECS Class/Meeting",
+      "status": "Mediated Approved"
+    },
+    {
       "room": "JH 514 (Class of 1985)",
       "category": "Collaborative Rooms",
       "from": "2026-12-07T14:00:00-05:00",
@@ -91,6 +135,28 @@
       "toDisplay": "4:00 PM",
       "title": "Communications Class with Dr. Frank Luntz",
       "nickname": "Communications Class with Dr. Frank Luntz",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 402",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-07T14:30:00-05:00",
+      "to": "2026-12-07T15:30:00-05:00",
+      "fromDisplay": "2:30 PM",
+      "toDisplay": "3:30 PM",
+      "title": "End of year meetings",
+      "nickname": "End of year meetings",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 302",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-07T15:30:00-05:00",
+      "to": "2026-12-07T17:30:00-05:00",
+      "fromDisplay": "3:30 PM",
+      "toDisplay": "5:30 PM",
+      "title": "AI",
+      "nickname": "AI",
       "status": "Mediated Approved"
     },
     {
