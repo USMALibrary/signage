@@ -703,9 +703,31 @@
   }
 
   /* ── ON CALL ── */
+  /* The on-call feed has no usable heartbeat of its own: its "updated" stamp
+     only moves when the on-call person actually changes, so it can sit
+     unchanged for days while the pipeline is perfectly healthy. The kiosk feed
+     is rewritten every 5 minutes and travels the same OneDrive -> relay path,
+     so its freshness stands in as the heartbeat for this panel too. The flag
+     is set in the kiosk loader below. */
+  var onCallName = null;
+  var oneDriveStale = false;
+
+  function renderOnCall() {
+    var nameEl = document.getElementById('on-call-name');
+    var dotEl = document.querySelector('.on-call-dot');
+    if (!nameEl) return;
+    nameEl.textContent = (onCallName || 'Not set') + (oneDriveStale ? ' (STALE)' : '');
+    nameEl.style.color = oneDriveStale ? '#f59e0b' : '';
+    if (dotEl) {
+      dotEl.style.background = oneDriveStale ? '#f59e0b' : '';
+      dotEl.style.boxShadow = oneDriveStale ? '0 0 8px #f59e0b' : '';
+    }
+  }
+
   function loadOnCall() {
     loadJSON(BASE + 'on-call.json', function(data) {
-      document.getElementById('on-call-name').textContent = data.name || 'Not set';
+      onCallName = data.name || null;
+      renderOnCall();
     });
   }
 
@@ -1101,6 +1123,10 @@
         var stale = (Date.now() - new Date(data.updated).getTime()) > 30 * 60 * 1000;
         u.textContent = 'Updated ' + fmtTime(data.updated) + (stale ? ' (STALE)' : '');
         u.style.color = stale ? '#f59e0b' : '';
+        /* Same OneDrive -> relay path as on-call.json, so this doubles as the
+           heartbeat for the On Call row in the Staff & Hours panel. */
+        oneDriveStale = stale;
+        renderOnCall();
       }
     }, function() {
       document.getElementById('hd-recent').innerHTML = '<div class="no-events" style="font-size:15px;">Help desk feed unavailable</div>';

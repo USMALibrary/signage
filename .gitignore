@@ -1,3 +1,4 @@
 data/.alma-debug-response.xml
 data/.alma-eresource-debug-response.xml
 .DS_Store
+STALE_ALERT_*.txt

@@ -260,6 +260,65 @@ function Unlock-FeedRepo {
 }
 
 
+function Test-FeedSourceFreshness {
+<#
+Detects a stalled OneDrive sync on the relay host.
+
+On 2026-12-07 the OneDrive client stayed running but silently stopped pulling
+changes down. Both relays read the local OneDrive folder, saw unchanged files,
+and correctly logged 'nochange' every 5 minutes for ~21 hours while the signs
+showed the previous day's data. Task Scheduler reported success throughout and
+nothing anywhere was wrong enough to notice.
+
+The probe is the NEWEST mtime in the source folder, not the caller's own source
+file. The kiosk flow rewrites kiosk-requests-raw.json every 5 minutes, so in a
+healthy state something in SignageFeeds is always seconds old. A relay's own
+file is no good as a probe: on-call.json legitimately sits unchanged for days
+between on-call changes.
+
+If the kiosk flow is ever retired or slowed past the threshold, raise
+-ThresholdMinutes or give the folder a dedicated heartbeat file.
+
+Returns $null when fresh, or the alert message when stale. Probe failures
+return $null on purpose: a broken probe must not stop a working relay.
+#>
+    param(
+        [Parameter(Mandatory = $true)][string]$SourcePath,
+        [int]$ThresholdMinutes = 30
+    )
+
+    $folder    = Split-Path -Parent $SourcePath
+    $alertPath = Join-Path $script:FeedRepo ("STALE_ALERT_{0}.txt" -f $script:FeedName)
+
+    try {
+        $newest = Get-ChildItem -LiteralPath $folder -File -ErrorAction Stop |
+                  Sort-Object LastWriteTimeUtc -Descending |
+                  Select-Object -First 1
+    } catch {
+        Write-FeedLog -Result 'warn' -Detail "freshness probe failed for $folder - $($_.Exception.Message)"
+        return $null
+    }
+
+    if (-not $newest) {
+        Write-FeedLog -Result 'warn' -Detail "freshness probe found no files in $folder"
+        return $null
+    }
+
+    $ageMinutes = [math]::Round(((Get-Date).ToUniversalTime() - $newest.LastWriteTimeUtc).TotalMinutes, 1)
+
+    if ($ageMinutes -gt $ThresholdMinutes) {
+        $msg = "STALE-ALERT: newest file in $folder is $ageMinutes min old (threshold $ThresholdMinutes) - OneDrive sync is probably stalled on this host"
+        try { $msg | Out-File -FilePath $alertPath -Encoding utf8 } catch { }
+        return $msg
+    }
+
+    if (Test-Path -LiteralPath $alertPath) {
+        Remove-Item -LiteralPath $alertPath -Force -ErrorAction SilentlyContinue
+    }
+    return $null
+}
+
+
 function Start-Feed {
     param(
         [Parameter(Mandatory = $true)][string]$Name,
