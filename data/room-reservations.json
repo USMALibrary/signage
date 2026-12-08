@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-08T08:39:29.249611+00:00",
+  "updated": "2026-12-08T10:50:09.431236+00:00",
   "date": "2026-12-08",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 19,
+  "count": 20,
   "bookings": [
     {
       "room": "JH 303",
@@ -48,6 +48,17 @@
       "title": "LW462 Cyber Law Group Presentation Makeup",
       "nickname": "LW462 Cyber Law Group Presentation Makeup",
       "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 502 (COL Kerry K. Pierce)",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-08T09:00:00-05:00",
+      "to": "2026-12-08T10:30:00-05:00",
+      "fromDisplay": "9:00 AM",
+      "toDisplay": "10:30 AM",
+      "title": "Academic Meeting with Cadet",
+      "nickname": "Academic Meeting with Cadet",
+      "status": "Mediated Tentative"
     },
     {
       "room": "JH 514 (Class of 1985)",
