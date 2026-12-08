@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-06T19:00:10.119623+00:00",
+  "updated": "2026-12-08T00:15:46.959054+00:00",
   "asOfDate": "2026-12-06",
   "month": {
     "label": "December 2026",
     "startDate": "2026-12-01",
-    "total": 232,
+    "total": 263,
     "days": 6
   },
   "daily": [
@@ -156,7 +156,7 @@
     {
       "date": "2026-12-06",
       "dateDisplay": "Dec 6",
-      "count": 0
+      "count": 31
     }
   ]
 }
