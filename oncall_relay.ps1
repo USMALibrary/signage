@@ -25,6 +25,14 @@ param(
 
 Start-Feed -Name 'oncall' -RepoPath $RepoPath
 
+# A stalled OneDrive client is indistinguishable from "nothing changed" at this
+# point: the file is present, valid and unchanged, so the relay would log
+# 'nochange' forever while the sign shows a stale name. Probe the folder first.
+$staleMsg = Test-FeedSourceFreshness -SourcePath $SourcePath
+if ($staleMsg) {
+    Exit-Feed -Code 2 -Result 'stale' -Detail $staleMsg
+}
+
 # Validate before touching git, so a missing or half-written source never commits.
 if (-not (Test-Path -LiteralPath $SourcePath)) {
     Exit-Feed -Code 1 -Result 'error' -Detail "source file not found: $SourcePath"

@@ -4,3 +4,4 @@ data/.alma-eresource-debug-response.xml
 logs/
 data/papercut_feed.log
 STALE_ALERT.txt
+STALE_ALERT_*.txt
