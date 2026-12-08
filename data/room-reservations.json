@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-08T10:50:09.431236+00:00",
+  "updated": "2026-12-08T21:53:33.003442+00:00",
   "date": "2026-12-08",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 20,
+  "count": 22,
   "bookings": [
     {
       "room": "JH 303",
@@ -14,7 +14,7 @@
       "toDisplay": "9:00 AM",
       "title": "CS481 development review",
       "nickname": "CS481 development review",
-      "status": "Mediated Tentative"
+      "status": "Mediated Approved"
     },
     {
       "room": "JH 431A",
@@ -58,7 +58,7 @@
       "toDisplay": "10:30 AM",
       "title": "Academic Meeting with Cadet",
       "nickname": "Academic Meeting with Cadet",
-      "status": "Mediated Tentative"
+      "status": "Mediated Approved"
     },
     {
       "room": "JH 514 (Class of 1985)",
@@ -105,6 +105,17 @@
       "status": "Confirmed"
     },
     {
+      "room": "JH 303",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-08T11:00:00-05:00",
+      "to": "2026-12-08T17:00:00-05:00",
+      "fromDisplay": "11:00 AM",
+      "toDisplay": "5:00 PM",
+      "title": "Hold for painting",
+      "nickname": "Hold for painting",
+      "status": "Mediated Approved"
+    },
+    {
       "room": "JH 301 (Class of 1976)",
       "category": "Collaborative Rooms",
       "from": "2026-12-08T12:00:00-05:00",
@@ -124,7 +135,7 @@
       "toDisplay": "2:00 PM",
       "title": "CS481 development review",
       "nickname": "CS481 development review",
-      "status": "Mediated Tentative"
+      "status": "Mediated Approved"
     },
     {
       "room": "JH 514 (Class of 1985)",
@@ -146,28 +157,6 @@
       "toDisplay": "2:15 PM",
       "title": "WPR Make-Up",
       "nickname": "WPR Make-Up",
-      "status": "Mediated Approved"
-    },
-    {
-      "room": "JH 303",
-      "category": "Collaborative Rooms",
-      "from": "2026-12-08T12:30:00-05:00",
-      "to": "2026-12-08T14:45:00-05:00",
-      "fromDisplay": "12:30 PM",
-      "toDisplay": "2:45 PM",
-      "title": "HI498 Seminar",
-      "nickname": "HI498 Seminar",
-      "status": "Mediated Approved"
-    },
-    {
-      "room": "JH 414",
-      "category": "Collaborative Rooms",
-      "from": "2026-12-08T12:30:00-05:00",
-      "to": "2026-12-08T15:00:00-05:00",
-      "fromDisplay": "12:30 PM",
-      "toDisplay": "3:00 PM",
-      "title": "Senior Seminar",
-      "nickname": "Senior Seminar",
       "status": "Mediated Approved"
     },
     {
@@ -193,6 +182,17 @@
       "status": "Mediated Approved"
     },
     {
+      "room": "JH 402",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-08T12:45:00-05:00",
+      "to": "2026-12-08T14:15:00-05:00",
+      "fromDisplay": "12:45 PM",
+      "toDisplay": "2:15 PM",
+      "title": "Meeting",
+      "nickname": "Meeting",
+      "status": "Mediated Approved"
+    },
+    {
       "room": "JH 314C",
       "category": "Library Staff Rooms",
       "from": "2026-12-08T13:00:00-05:00",
@@ -201,6 +201,28 @@
       "toDisplay": "2:00 PM",
       "title": "Leadership Meeting",
       "nickname": "Leadership Meeting",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 414",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-08T15:00:00-05:00",
+      "to": "2026-12-08T16:00:00-05:00",
+      "fromDisplay": "3:00 PM",
+      "toDisplay": "4:00 PM",
+      "title": "A/V Test",
+      "nickname": "A/V Test",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 502 (COL Kerry K. Pierce)",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-08T15:15:00-05:00",
+      "to": "2026-12-08T17:00:00-05:00",
+      "fromDisplay": "3:15 PM",
+      "toDisplay": "5:00 PM",
+      "title": "DELPHI Class/Meeting",
+      "nickname": "DELPHI Class/Meeting",
       "status": "Mediated Approved"
     },
     {
