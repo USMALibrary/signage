@@ -1,13 +1,19 @@
 ﻿{
-    "updated":  "2026-12-08T13:45:01Z",
+    "updated":  "2026-12-08T14:00:10Z",
     "today":  {
                   "open":  0,
                   "completed":  0,
                   "noPatron":  0,
-                  "autoClosed":  1,
-                  "total":  1
+                  "autoClosed":  2,
+                  "total":  2
               },
     "recent":  [
+                   {
+                       "time":  "2026-12-08T13:48:14Z",
+                       "type":  "Help printing",
+                       "status":  "Canceled",
+                       "state":  "closed"
+                   },
                    {
                        "time":  "2026-12-08T12:40:13Z",
                        "type":  "Help finding a book",
