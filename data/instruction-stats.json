@@ -1,27 +1,11 @@
 {
-  "updated": "2026-12-08T21:53:03.211353+00:00",
+  "updated": "2026-12-09T06:36:45.251513+00:00",
   "calendarId": 20048,
   "today": {
-    "date": "2026-12-08",
-    "count": 1,
-    "sessions": [
-      {
-        "title": "EN101 - ASC Instruction (Brown)(Susan)(JH431A)",
-        "start": "2026-12-08T07:40:00-05:00",
-        "end": "2026-12-08T16:00:00-05:00",
-        "startDisplay": "7:40 AM",
-        "endDisplay": "4:00 PM",
-        "location": "JH 431A",
-        "status": "upcoming"
-      }
-    ],
-    "next": {
-      "title": "EN101 - ASC Instruction (Brown)(Susan)(JH431A)",
-      "time": "7:40 AM",
-      "date": "2026-12-08",
-      "dateDisplay": "Today",
-      "status": "upcoming"
-    }
+    "date": "2026-12-09",
+    "count": 0,
+    "sessions": [],
+    "next": null
   },
   "thisWeek": {
     "startDate": "2026-12-07",
