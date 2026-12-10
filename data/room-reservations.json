@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-10T00:47:27.933445+00:00",
+  "updated": "2026-12-10T14:18:29.277056+00:00",
   "date": "2026-12-10",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 13,
+  "count": 11,
   "bookings": [
     {
       "room": "JH 302",
@@ -72,28 +72,6 @@
       "status": "Mediated Approved"
     },
     {
-      "room": "JH 302",
-      "category": "Collaborative Rooms",
-      "from": "2026-12-10T12:30:00-05:00",
-      "to": "2026-12-10T14:45:00-05:00",
-      "fromDisplay": "12:30 PM",
-      "toDisplay": "2:45 PM",
-      "title": "HI498 Seminar",
-      "nickname": "HI498 Seminar",
-      "status": "Mediated Approved"
-    },
-    {
-      "room": "JH 414",
-      "category": "Collaborative Rooms",
-      "from": "2026-12-10T12:30:00-05:00",
-      "to": "2026-12-10T14:00:00-05:00",
-      "fromDisplay": "12:30 PM",
-      "toDisplay": "2:00 PM",
-      "title": "SS202 Class",
-      "nickname": "SS202 Class",
-      "status": "Mediated Approved"
-    },
-    {
       "room": "JH 513",
       "category": "Collaborative Rooms",
       "from": "2026-12-10T12:30:00-05:00",
@@ -105,7 +83,7 @@
       "status": "Mediated Approved"
     },
     {
-      "room": "JH 303",
+      "room": "JH 403",
       "category": "Collaborative Rooms",
       "from": "2026-12-10T13:00:00-05:00",
       "to": "2026-12-10T15:30:00-05:00",
