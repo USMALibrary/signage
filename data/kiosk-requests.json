@@ -1,13 +1,19 @@
 ﻿{
-    "updated":  "2026-12-10T22:30:03Z",
+    "updated":  "2026-12-10T22:45:03Z",
     "today":  {
                   "open":  0,
-                  "completed":  1,
+                  "completed":  2,
                   "noPatron":  0,
                   "autoClosed":  1,
-                  "total":  2
+                  "total":  3
               },
     "recent":  [
+                   {
+                       "time":  "2026-12-10T22:40:23Z",
+                       "type":  "Help printing",
+                       "status":  "Completed",
+                       "state":  "done"
+                   },
                    {
                        "time":  "2026-12-10T21:03:47Z",
                        "type":  "General question",
