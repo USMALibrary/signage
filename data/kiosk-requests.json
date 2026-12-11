@@ -1,13 +1,19 @@
 ﻿{
-    "updated":  "2026-12-11T02:30:05Z",
+    "updated":  "2026-12-11T02:45:02Z",
     "today":  {
                   "open":  0,
                   "completed":  3,
                   "noPatron":  0,
-                  "autoClosed":  2,
-                  "total":  5
+                  "autoClosed":  3,
+                  "total":  6
               },
     "recent":  [
+                   {
+                       "time":  "2026-12-11T02:33:13Z",
+                       "type":  "Help finding a book",
+                       "status":  "Canceled",
+                       "state":  "closed"
+                   },
                    {
                        "time":  "2026-12-11T01:47:02Z",
                        "type":  "Help finding a book",
@@ -31,12 +37,6 @@
                        "type":  "General question",
                        "status":  "Completed",
                        "state":  "done"
-                   },
-                   {
-                       "time":  "2026-12-10T17:32:05Z",
-                       "type":  "Help finding a book",
-                       "status":  "Canceled",
-                       "state":  "closed"
                    }
                ]
 }
