@@ -1,13 +1,19 @@
 ﻿{
-    "updated":  "2026-12-11T00:30:03Z",
+    "updated":  "2026-12-11T00:45:03Z",
     "today":  {
                   "open":  0,
                   "completed":  2,
                   "noPatron":  0,
-                  "autoClosed":  1,
-                  "total":  3
+                  "autoClosed":  2,
+                  "total":  4
               },
     "recent":  [
+                   {
+                       "time":  "2026-12-11T00:38:44Z",
+                       "type":  "Help printing",
+                       "status":  "Canceled",
+                       "state":  "closed"
+                   },
                    {
                        "time":  "2026-12-10T22:40:23Z",
                        "type":  "Help printing",
