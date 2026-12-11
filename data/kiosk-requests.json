@@ -1,42 +1,13 @@
 ﻿{
-    "updated":  "2026-12-11T04:45:02Z",
+    "updated":  "2026-12-11T05:00:08Z",
     "today":  {
                   "open":  0,
-                  "completed":  3,
+                  "completed":  0,
                   "noPatron":  0,
-                  "autoClosed":  3,
-                  "total":  6
+                  "autoClosed":  0,
+                  "total":  0
               },
     "recent":  [
-                   {
-                       "time":  "2026-12-11T02:33:13Z",
-                       "type":  "Help finding a book",
-                       "status":  "Canceled",
-                       "state":  "closed"
-                   },
-                   {
-                       "time":  "2026-12-11T01:47:02Z",
-                       "type":  "Help finding a book",
-                       "status":  "Completed",
-                       "state":  "done"
-                   },
-                   {
-                       "time":  "2026-12-11T00:38:44Z",
-                       "type":  "Help printing",
-                       "status":  "Canceled",
-                       "state":  "closed"
-                   },
-                   {
-                       "time":  "2026-12-10T22:40:23Z",
-                       "type":  "Help printing",
-                       "status":  "Completed",
-                       "state":  "done"
-                   },
-                   {
-                       "time":  "2026-12-10T21:03:47Z",
-                       "type":  "General question",
-                       "status":  "Completed",
-                       "state":  "done"
-                   }
+
                ]
 }
