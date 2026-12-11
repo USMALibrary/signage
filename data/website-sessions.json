@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-10T00:56:53.751492+00:00",
-  "asOfDate": "2026-12-09",
-  "yesterday": 178,
+  "updated": "2026-12-11T03:34:10.685386+00:00",
+  "asOfDate": "2026-12-10",
+  "yesterday": 214,
   "month": {
     "label": "December 2026",
-    "total": 1284,
-    "days": 8
+    "total": 1498,
+    "days": 9
   },
   "daily": [
     {
@@ -152,6 +152,11 @@
       "date": "2026-12-09",
       "dateDisplay": "Dec 9",
       "count": 178
+    },
+    {
+      "date": "2026-12-10",
+      "dateDisplay": "Dec 10",
+      "count": 214
     }
   ]
 }
