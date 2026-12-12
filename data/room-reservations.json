@@ -1,53 +1,8 @@
 {
-  "updated": "2026-12-11T14:55:12.791095+00:00",
-  "date": "2026-12-11",
+  "updated": "2026-12-12T03:12:52.407113+00:00",
+  "date": "2026-12-12",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 4,
-  "bookings": [
-    {
-      "room": "JH 303",
-      "category": "Collaborative Rooms",
-      "from": "2026-12-11T07:00:00-05:00",
-      "to": "2026-12-11T18:00:00-05:00",
-      "fromDisplay": "7:00 AM",
-      "toDisplay": "6:00 PM",
-      "title": "Hold for painting",
-      "nickname": "Hold for painting",
-      "status": "Mediated Approved"
-    },
-    {
-      "room": "JH 423",
-      "category": "Classrooms",
-      "from": "2026-12-11T07:30:00-05:00",
-      "to": "2026-12-11T08:40:00-05:00",
-      "fromDisplay": "7:30 AM",
-      "toDisplay": "8:40 AM",
-      "title": "",
-      "nickname": "",
-      "status": "Confirmed"
-    },
-    {
-      "room": "JH 302",
-      "category": "Collaborative Rooms",
-      "from": "2026-12-11T13:00:00-05:00",
-      "to": "2026-12-11T15:00:00-05:00",
-      "fromDisplay": "1:00 PM",
-      "toDisplay": "3:00 PM",
-      "title": "Meeting",
-      "nickname": "Meeting",
-      "status": "Mediated Approved"
-    },
-    {
-      "room": "JH 514 (Class of 1985)",
-      "category": "Collaborative Rooms",
-      "from": "2026-12-11T14:00:00-05:00",
-      "to": "2026-12-11T16:00:00-05:00",
-      "fromDisplay": "2:00 PM",
-      "toDisplay": "4:00 PM",
-      "title": "Communications Class with Dr. Frank Luntz",
-      "nickname": "Communications Class with Dr. Frank Luntz",
-      "status": "Mediated Approved"
-    }
-  ]
+  "count": 0,
+  "bookings": []
 }
