@@ -1,8 +1,31 @@
 {
-  "updated": "2026-12-12T14:41:48.992115+00:00",
-  "date": "2026-12-12",
+  "updated": "2026-12-13T01:56:58.855646+00:00",
+  "date": "2026-12-13",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 0,
-  "bookings": []
+  "count": 2,
+  "bookings": [
+    {
+      "room": "JH 514 (Class of 1985)",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-13T14:00:00-05:00",
+      "to": "2026-12-13T17:00:00-05:00",
+      "fromDisplay": "2:00 PM",
+      "toDisplay": "5:00 PM",
+      "title": "MX400 Review Session",
+      "nickname": "MX400 Review Session",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 613 Haig Room Only",
+      "category": "Sixth Floor & Haig Room",
+      "from": "2026-12-13T14:00:00-05:00",
+      "to": "2026-12-13T19:00:00-05:00",
+      "fromDisplay": "2:00 PM",
+      "toDisplay": "7:00 PM",
+      "title": "Piano Mentorship Program",
+      "nickname": "Piano Mentorship Program",
+      "status": "Mediated Approved"
+    }
+  ]
 }
