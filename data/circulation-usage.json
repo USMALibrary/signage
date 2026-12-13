@@ -1,18 +1,13 @@
 {
-  "updated": "2026-12-12T03:55:00.972941+00:00",
-  "asOfDate": "2026-12-10",
+  "updated": "2026-12-13T02:31:21.293823+00:00",
+  "asOfDate": "2026-12-11",
   "month": {
     "label": "December 2026",
     "startDate": "2026-12-01",
-    "total": 598,
-    "days": 9
+    "total": 629,
+    "days": 10
   },
   "daily": [
-    {
-      "date": "2026-11-04",
-      "dateDisplay": "Nov 4",
-      "count": 62
-    },
     {
       "date": "2026-11-05",
       "dateDisplay": "Nov 5",
@@ -156,7 +151,12 @@
     {
       "date": "2026-12-10",
       "dateDisplay": "Dec 10",
-      "count": 64
+      "count": 70
+    },
+    {
+      "date": "2026-12-11",
+      "dateDisplay": "Dec 11",
+      "count": 25
     }
   ]
 }
