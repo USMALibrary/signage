@@ -100,6 +100,10 @@
     color: #b9b9b9; font-family: 'Open Sans', sans-serif;
     font-size: 27px; font-weight: 400; letter-spacing: 0;
   }
+  .today-loc .loc-note {
+    font-size: 20px; color: rgb(200,170,100); font-weight: 400;
+    font-family: 'Open Sans', sans-serif; letter-spacing: 0; margin-left: 4px;
+  }
   .dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
   .dot.open   { background: #6fcf6f; box-shadow: 0 0 10px #6fcf6f; }
   .dot.closed { background: #cf6f6f; }
@@ -144,6 +148,11 @@
     text-align: left; padding-left: 14px; color: #9a9a9a; font-size: 23px;
     font-weight: 400; white-space: nowrap; border-right: 2px solid #333;
     font-family: 'Open Sans', sans-serif;
+  }
+  #week-table td .cell-note {
+    display: block; font-family: 'Open Sans', sans-serif; font-size: 16px;
+    font-weight: 400; letter-spacing: 0; color: rgb(200,170,100);
+    margin-top: 5px; line-height: 1.2;
   }
   #week-table td.closed-cell { color: #5a5a5a; }
   #week-table td.byappt-cell {
@@ -219,6 +228,12 @@
   /* ── CLOCK ── */
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
+  /* LibCal note text is user-entered, so escape before it reaches innerHTML. */
+  function esc(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
   function updateClock() {
     var now = new Date();
     document.getElementById('clock').textContent = pad2(now.getHours()) + pad2(now.getMinutes());
@@ -247,9 +262,10 @@
 
   /* A day's state: 'open' with ranges, 'closed', or 'byappt' (LibCal not-set). */
   function readDay(entry) {
-    var state = { kind: 'closed', ranges: [], text: 'Closed' };
+    var state = { kind: 'closed', ranges: [], text: 'Closed', note: '' };
     if (!entry || !entry.times) { state.kind = 'byappt'; state.text = 'By appointment'; return state; }
     var status = entry.times.status;
+    state.note = entry.times.note || '';
     if (status === 'not-set' || status === 'text') { state.kind = 'byappt'; state.text = 'By appointment'; return state; }
     if (status === 'closed') return state;
     var hrs = entry.times.hours || [];
@@ -358,8 +374,27 @@
     return { rows: out, fresh: fresh };
   }
 
-  function setStale(on) {
-    document.getElementById('stale-chip').className = on ? 'show' : '';
+  /* ── STALENESS ──
+     Two independent failure modes:
+       dates   the weekly grid has no entry for today (a whole wrong week)
+       feed    the grid covers today but was fetched long ago, so its
+               contents can be out of date even though the dates look right
+     The second one is why a stalled fetch-hours run went unnoticed: the
+     dates were fine and the hours were a day old. */
+  var STALE_FEED_HOURS = 6;
+
+  function setStale(mode) {
+    var chip = document.getElementById('stale-chip');
+    if (!mode) { chip.className = ''; return; }
+    chip.textContent = mode === 'dates' ? 'Schedule data stale' : 'Hours feed stale';
+    chip.className = 'show';
+  }
+
+  function feedAgeHours(data) {
+    if (!data || !data.fetched_at) return null;
+    var t = Date.parse(String(data.fetched_at).replace(' ', 'T'));
+    if (isNaN(t)) return null;
+    return (new Date().getTime() - t) / 3600000;
   }
 
   /* ── TODAY STRIP + HEADLINE ── */
@@ -374,8 +409,9 @@
       var dotCls = st.kind === 'byappt' ? 'byappt' : (cls === 'open' ? 'open' : 'closed');
       html += '<div class="today-loc">' +
                 '<div class="dot ' + dotCls + '"></div>' +
-                '<span class="loc-name">' + row.name + '</span>' +
+                '<span class="loc-name">' + esc(row.name) + '</span>' +
                 '<span class="loc-hours ' + cls + '">' + st.text + '</span>' +
+                (st.note ? '<span class="loc-note">' + esc(st.note) + '</span>' : '') +
               '</div>';
     });
     document.getElementById('today-locations').innerHTML = html;
@@ -437,14 +473,15 @@
     locs.forEach(function (loc) {
       if (!loc.weeks || !loc.weeks.length) return;
       var week = loc.weeks[0];
-      body += '<tr><td class="row-label">' + loc.name + '</td>';
+      body += '<tr><td class="row-label">' + esc(loc.name) + '</td>';
       for (var d = 0; d < 7; d++) {
         var st = readDay(week[DAY_KEYS[d]]);
         var cls = [];
         if (d === todayIdx) cls.push('today-col');
         if (st.kind === 'closed') cls.push('closed-cell');
         if (st.kind === 'byappt') cls.push('byappt-cell');
-        body += '<td' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>' + st.text + '</td>';
+        body += '<td' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>' + st.text +
+                (st.note ? '<span class="cell-note">' + esc(st.note) + '</span>' : '') + '</td>';
       }
       body += '</tr>';
       if (loc.fn) notes.push(loc.fn);
@@ -473,16 +510,21 @@
     document.getElementById('status-text').textContent = 'SEE STAFF';
     document.getElementById('status-icon').textContent = '⬤';
     document.getElementById('status-sub').textContent = '';
-    setStale(true);
+    setStale('feed');
   }
 
   function loadData() {
     loadJSON(BASE + 'hours-weekly.json', function (weekly) {
       renderWeekly(weekly);
       var rows = todayFromWeekly(weekly);
-      if (rows) { setStale(false); renderToday(rows); return; }
+      if (rows) {
+        var age = feedAgeHours(weekly);
+        setStale(age !== null && age > STALE_FEED_HOURS ? 'feed' : false);
+        renderToday(rows);
+        return;
+      }
       /* Weekly grid does not cover today. Fall back and flag it. */
-      setStale(true);
+      setStale('dates');
       loadJSON(BASE + 'hours-today.json', function (data) {
         var r = fromTodayFeed(data);
         if (r) renderToday(r.rows); else todayUnavailable();
@@ -493,7 +535,7 @@
       loadJSON(BASE + 'hours-today.json', function (data) {
         var r = fromTodayFeed(data);
         if (!r) { todayUnavailable(); return; }
-        setStale(!r.fresh);
+        setStale(r.fresh ? false : 'dates');
         renderToday(r.rows);
       }, todayUnavailable);
     });
