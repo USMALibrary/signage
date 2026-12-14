@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-14T12:47:36Z",
-  "pagesLast60Min": 261,
+  "updated": "2026-12-14T12:57:38Z",
+  "pagesLast60Min": 399,
   "printers": [
     {
       "name": "desktop-kh93d12\\HP LaserJet M1536dnf MFP UPD PCL 6",
@@ -106,7 +106,7 @@
     },
     {
       "name": "wppss6print\\WPPRLIBREF02",
-      "status": "OK",
+      "status": "ERROR",
       "detail": null,
       "heldJobsCount": 0
     },
