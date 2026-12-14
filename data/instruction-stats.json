@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-12T03:12:30.808554+00:00",
+  "updated": "2026-12-14T13:51:55.591022+00:00",
   "calendarId": 20048,
   "today": {
-    "date": "2026-12-12",
+    "date": "2026-12-14",
     "count": 0,
     "sessions": [],
     "next": null
   },
   "thisWeek": {
-    "startDate": "2026-12-07",
-    "count": 1
+    "startDate": "2026-12-14",
+    "count": 0
   },
   "semester": {
     "label": "Fall 2026",
