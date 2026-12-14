@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-14T01:45:56.060736+00:00",
+  "updated": "2026-12-14T13:54:00.980668+00:00",
   "date": "2026-12-14",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 8,
+  "count": 9,
   "bookings": [
     {
       "room": "*JH - Haig Room & All 6th Floor Spaces",
@@ -69,6 +69,17 @@
       "toDisplay": "4:00 PM",
       "title": "Civilian Retirement",
       "nickname": "Civilian Retirement",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 302",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-14T12:45:00-05:00",
+      "to": "2026-12-14T14:00:00-05:00",
+      "fromDisplay": "12:45 PM",
+      "toDisplay": "2:00 PM",
+      "title": "Approach for Clarification",
+      "nickname": "Approach for Clarification",
       "status": "Mediated Approved"
     },
     {
