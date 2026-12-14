@@ -16,336 +16,220 @@
     font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif;
     background: #0a0a0a;
     color: #f0f0f0;
-  }
-
-  /* ── HEADER ── */
-  #header {
-    width: 100%;
-    height: 130px;
-    background: #111;
-    border-bottom: 4px solid rgb(200,170,100);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 60px;
-  }
-
-  #header-left {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-  }
-
-  #logo {
-    height: 80px;
-    width: auto;
-    filter: brightness(1.1);
-  }
-
-  #header-title {
     display: flex;
     flex-direction: column;
   }
 
+  /* ── HEADER (130px) ── */
+  #header {
+    width: 100%; height: 130px; flex-shrink: 0; background: #111;
+    border-bottom: 4px solid rgb(200,170,100);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 60px;
+  }
+  #header-left { display: flex; align-items: center; gap: 28px; }
+  #logo { height: 80px; width: auto; filter: brightness(1.1); }
+  #header-title { display: flex; flex-direction: column; }
   #header-title .lib-name {
-    font-family: 'Oswald', sans-serif;
-    font-size: 36px;
-    font-weight: 600;
-    color: rgb(200,170,100);
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    font-family: 'Oswald', sans-serif; font-size: 36px; font-weight: 600;
+    color: rgb(200,170,100); letter-spacing: 2px; text-transform: uppercase;
   }
-
   #header-title .lib-sub {
-    font-size: 18px;
-    color: #aaa;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    font-weight: 300;
-    margin-top: 2px;
+    font-size: 18px; color: #aaa; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 300; margin-top: 2px;
   }
-
-  #header-right {
-    text-align: right;
+  #header-right { text-align: right; display: flex; align-items: center; gap: 24px; }
+  #stale-chip {
+    display: none; font-family: 'Oswald', sans-serif; font-size: 16px;
+    letter-spacing: 2px; text-transform: uppercase; color: #0a0a0a;
+    background: #f59e0b; padding: 7px 14px; border-radius: 3px; font-weight: 600;
   }
-
+  #stale-chip.show { display: block; }
+  #clock-block { text-align: right; }
   #clock {
-    font-family: 'Oswald', sans-serif;
-    font-size: 56px;
-    font-weight: 400;
-    color: #fff;
-    letter-spacing: 2px;
-    line-height: 1;
+    font-family: 'Oswald', sans-serif; font-size: 60px; font-weight: 400;
+    color: #fff; letter-spacing: 4px; line-height: 1;
   }
-
   #date {
-    font-size: 18px;
-    color: #999;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-top: 4px;
+    font-size: 18px; color: #999; letter-spacing: 2px;
+    text-transform: uppercase; margin-top: 4px;
   }
 
-  /* ── STATUS BAR ── */
+  /* ── STATUS BAR (400px) ── */
   #status-bar {
-    width: 100%;
-    height: 400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 40px;
-    background: #1a4d1a;
+    width: 100%; height: 400px; flex-shrink: 0; background: #1a4d1a;
     border-bottom: 3px solid #2d7a2d;
-    position: relative;
-    overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
   }
-
-  #status-bar::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
-  }
-
-  #status-bar.closed {
-    background: #4d1a1a;
-    border-bottom-color: #8b0000;
-  }
-
-  #status-icon {
-    font-size: 160px;
-    line-height: 1;
-  }
-
+  #status-bar.closed { background: #4d1a1a; border-bottom-color: #8b0000; }
+  #status-main { display: flex; align-items: center; gap: 44px; }
+  #status-icon { font-size: 150px; line-height: 1; color: #fff; }
+  #status-bar.closed #status-icon { color: #ff6b6b; }
   #status-text {
-    font-family: 'Oswald', sans-serif;
-    font-size: 200px;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: 12px;
-    text-transform: uppercase;
+    font-family: 'Oswald', sans-serif; font-size: 200px; font-weight: 700;
+    color: #fff; letter-spacing: 12px; text-transform: uppercase; line-height: 1;
     text-shadow: 0 0 60px rgba(255,255,255,0.2);
   }
-
-  #status-bar.closed #status-text {
-    color: #ff6b6b;
+  #status-bar.closed #status-text { color: #ff6b6b; }
+  #status-sub {
+    font-family: 'Oswald', sans-serif; font-size: 46px; font-weight: 400;
+    letter-spacing: 8px; text-transform: uppercase; margin-top: 18px;
+    color: rgba(255,255,255,0.82); min-height: 46px;
   }
 
-  /* ── TODAY STRIP ── */
+  /* ── TODAY STRIP (~118px) ── */
   #today-strip {
-    width: 100%;
-    background: #1a1a1a;
-    border-bottom: 1px solid #333;
-    padding: 18px 60px;
-    display: flex;
-    align-items: center;
-    gap: 48px;
+    width: 100%; flex-shrink: 0; background: #1a1a1a; border-bottom: 1px solid #333;
+    padding: 26px 60px; display: flex; align-items: center; gap: 48px;
   }
-
   #today-strip .strip-label {
-    font-family: 'Oswald', sans-serif;
-    font-size: 20px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: rgb(200,170,100);
-    white-space: nowrap;
-    flex-shrink: 0;
+    font-family: 'Oswald', sans-serif; font-size: 26px; letter-spacing: 3px;
+    text-transform: uppercase; color: rgb(200,170,100); white-space: nowrap; flex-shrink: 0;
   }
-
-  #today-strip .strip-divider {
-    width: 2px;
-    height: 36px;
-    background: #444;
-    flex-shrink: 0;
-  }
-
-  #today-locations {
-    display: flex;
-    gap: 60px;
-    flex: 1;
-  }
-
-  .today-loc {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .today-loc .loc-name {
-    font-size: 20px;
-    color: #bbb;
-    font-weight: 300;
-  }
-
+  #today-strip .strip-divider { width: 2px; height: 52px; background: #444; flex-shrink: 0; }
+  #today-locations { display: flex; gap: 72px; flex: 1; align-items: center; }
+  .today-loc { display: flex; align-items: center; gap: 16px; }
+  .today-loc .loc-name { font-size: 27px; color: #bbb; font-weight: 300; }
   .today-loc .loc-hours {
-    font-size: 22px;
-    font-weight: 600;
-    color: #fff;
+    font-family: 'Oswald', sans-serif; font-size: 34px; font-weight: 600;
+    color: #fff; letter-spacing: 2px;
   }
-
-  .today-loc .loc-hours.open   { color: #6fcf6f; }
-  .today-loc .loc-hours.closed { color: #cf6f6f; }
-
-  .dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
+  .today-loc .loc-hours.open    { color: #6fcf6f; }
+  .today-loc .loc-hours.closed  { color: #cf6f6f; }
+  .today-loc .loc-hours.byappt  {
+    color: #b9b9b9; font-family: 'Open Sans', sans-serif;
+    font-size: 27px; font-weight: 400; letter-spacing: 0;
   }
-  .dot.open   { background: #6fcf6f; box-shadow: 0 0 8px #6fcf6f; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+  .dot.open   { background: #6fcf6f; box-shadow: 0 0 10px #6fcf6f; }
   .dot.closed { background: #cf6f6f; }
+  .dot.byappt { background: #777; }
 
-  /* ── WEEKLY GRID ── */
+  /* ── WEEK GRID (fills the remaining 432px) ── */
   #week-section {
     width: 100%;
-    height: calc(1080px - 130px - 400px - 74px);
-    background: #0f0f0f;
-    padding: 20px 60px 16px;
-    overflow: hidden;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #0f0f0f; padding: 22px 60px 0; overflow: hidden;
+    display: flex; flex-direction: column;
   }
-
   #week-label {
-    font-family: 'Oswald', sans-serif;
-    font-size: 16px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: #666;
-    margin-bottom: 14px;
+    font-family: 'Oswald', sans-serif; font-size: 20px; letter-spacing: 4px;
+    text-transform: uppercase; color: #777; margin-bottom: 14px; flex-shrink: 0;
   }
-
   #week-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 20px;
+    width: 100%; border-collapse: collapse; table-layout: fixed;
+    font-family: 'Oswald', sans-serif;
   }
-
+  #week-table col.label-col { width: 420px; }
   #week-table th {
-    background: #1e1e1e;
-    color: #999;
-    padding: 10px 6px;
-    text-align: center;
-    font-weight: 600;
-    font-size: 17px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    border-bottom: 2px solid #333;
-    border-right: 1px solid #2a2a2a;
+    background: #1e1e1e; color: #9a9a9a; padding: 12px 6px; text-align: center;
+    font-size: 22px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    border-bottom: 2px solid #333; border-right: 1px solid #2a2a2a;
   }
-
+  #week-table th .daynum {
+    display: block; font-size: 16px; font-weight: 400; opacity: 0.55;
+    letter-spacing: 1px; margin-top: 3px;
+  }
   #week-table th.today-col {
-    color: rgb(200,170,100);
-    border-bottom-color: rgb(200,170,100);
+    color: rgb(200,170,100); border-bottom-color: rgb(200,170,100); background: #221f12;
   }
-
-  #week-table th.row-label { text-align: left; padding-left: 12px; color: #666; }
-
+  #week-table th.row-label { text-align: left; padding-left: 14px; color: #777; }
   #week-table td {
-    padding: 12px 8px;
-    text-align: center;
-    border-bottom: 1px solid #1e1e1e;
-    border-right: 1px solid #1a1a1a;
-    color: #ccc;
-    vertical-align: middle;
+    padding: 36px 8px; text-align: center; font-size: 29px; letter-spacing: 1px;
+    border-bottom: 1px solid #1e1e1e; border-right: 1px solid #1a1a1a;
+    color: #d8d8d8; vertical-align: middle;
   }
-
   #week-table td.row-label {
-    text-align: left;
-    padding-left: 12px;
-    color: #888;
-    font-size: 18px;
-    font-weight: 300;
-    white-space: nowrap;
-    border-right: 2px solid #333;
+    text-align: left; padding-left: 14px; color: #9a9a9a; font-size: 23px;
+    font-weight: 400; white-space: nowrap; border-right: 2px solid #333;
+    font-family: 'Open Sans', sans-serif;
   }
-
-  #week-table td.today-col {
-    background: #1a1800;
-    color: #fff;
-    font-weight: 600;
+  #week-table td.closed-cell { color: #5a5a5a; }
+  #week-table td.byappt-cell {
+    color: #8a8a8a; font-family: 'Open Sans', sans-serif;
+    font-size: 22px; letter-spacing: 0;
   }
-
-  #week-table tr:hover td { background: #161616; }
-  #week-table tr:hover td.today-col { background: #1f1c00; }
-
+  #week-table td.today-col { background: #1a1800; color: #fff; font-weight: 600; }
+  #week-table td.today-col.closed-cell { color: #8a8a8a; }
   #footnote {
-    font-size: 13px;
-    color: #444;
-    margin-top: 10px;
+    font-size: 15px; color: #4a4a4a; margin-top: auto; padding: 14px 0 16px;
+    font-family: 'Open Sans', sans-serif; flex-shrink: 0;
   }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <div id="header">
   <div id="header-left">
-    <img id="logo"
-      src="https://libapps.s3.amazonaws.com/accounts/87070/images/USMALibraryLogo.png"
-      alt="USMA Library"
-      onerror="this.style.display='none'">
+    <img id="logo" src="https://libapps.s3.amazonaws.com/accounts/87070/images/USMALibraryLogo.png" alt="USMA Library" onerror="this.style.display='none'">
     <div id="header-title">
       <span class="lib-name">Jefferson Hall Library</span>
-      <span class="lib-sub">United States Military Academy · West Point</span>
+      <span class="lib-sub">United States Military Academy &#183; West Point</span>
     </div>
   </div>
   <div id="header-right">
-    <div id="clock">--:-- --</div>
-    <div id="date">--</div>
+    <div id="stale-chip">Schedule data stale</div>
+    <div id="clock-block">
+      <div id="clock">----</div>
+      <div id="date">--</div>
+    </div>
   </div>
 </div>
 
-<!-- STATUS BAR -->
 <div id="status-bar">
-  <div id="status-icon">⬤</div>
-  <div id="status-text">CHECKING HOURS</div>
+  <div id="status-main">
+    <div id="status-icon">&#x2B24;</div>
+    <div id="status-text">Checking Hours</div>
+  </div>
+  <div id="status-sub"></div>
 </div>
 
-<!-- TODAY STRIP -->
 <div id="today-strip">
-  <div class="strip-label">Today's Hours</div>
+  <div class="strip-label">Today</div>
   <div class="strip-divider"></div>
-  <div id="today-locations">Loading...</div>
+  <div id="today-locations">Loading&#8230;</div>
 </div>
 
-<!-- WEEKLY GRID -->
 <div id="week-section">
   <div id="week-label">This Week</div>
   <table id="week-table">
+    <colgroup><col class="label-col"><col><col><col><col><col><col><col></colgroup>
     <thead id="week-head"><tr><th class="row-label">Location</th></tr></thead>
     <tbody id="week-body">
-      <tr><td colspan="8" style="color:#555;padding:20px 12px">Loading weekly hours...</td></tr>
+      <tr><td colspan="8" style="color:#555;padding:24px 14px;text-align:left">Loading weekly hours&#8230;</td></tr>
     </tbody>
   </table>
   <div id="footnote"></div>
 </div>
 
 <script>
+(function () {
+  'use strict';
+
+  var DAY_KEYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var DAY_SHORT  = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  var MONTHS     = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  /* Read the live data branch directly. The GitHub Pages path serves main,
+     whose data/*.json copies are orphaned and do not track the feeds. */
+  var BASE = 'https://raw.githubusercontent.com/USMALibrary/signage/data/data/';
+
+  var weeklyCache = null;
+
   /* ── CLOCK ── */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
   function updateClock() {
     var now = new Date();
-    var h = now.getHours(), m = now.getMinutes().toString().padStart(2,'0');
-    var ampm = h >= 12 ? 'PM' : 'AM';
-    h = h % 12 || 12;
-    document.getElementById('clock').textContent = h + ':' + m + ' ' + ampm;
-    var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    document.getElementById('clock').textContent = pad2(now.getHours()) + pad2(now.getMinutes());
     document.getElementById('date').textContent =
-      days[now.getDay()].toUpperCase() + ' · ' + months[now.getMonth()].toUpperCase() + ' ' + now.getDate();
-  }
-  updateClock();
-  setInterval(updateClock, 30000);
-
-  /* ── FORMAT TIME ── */
-  function fmtRendered(r) {
-    if (!r || r === 'Closed') return 'Closed';
-    return r.replace(/(\d{1,2}):(\d{2})/g, function(_, hh, mm) {
-      var h = parseInt(hh), ampm = h >= 12 ? 'PM' : 'AM';
-      h = h % 12 || 12;
-      return h + ':' + mm + ' ' + ampm;
-    }).replace(' - ', ' – ');
+      DAY_KEYS[now.getDay()].toUpperCase() + ' · ' + MONTHS[now.getMonth()] + ' ' + now.getDate();
   }
 
-  /* ── OPEN/CLOSED (computed client-side, do not trust feed's currently_open) ── */
-  function parseTimeToMinutes(str) {
+  /* ── TIME PARSING ──
+     LibCal gives times as '7am', '4:30pm', '12am'. Parse to minutes since
+     midnight, then render as 24-hour. Never re-derive am/pm from the hour. */
+  function parseToMinutes(str) {
     if (!str) return null;
     var m = String(str).toLowerCase().trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/);
     if (!m) return null;
@@ -356,125 +240,271 @@
     return h * 60 + min;
   }
 
-  function isLocationOpen(loc) {
-    if (!loc.times || loc.times.status === 'closed') return false;
-    var ranges = loc.times.hours;
-    if (!ranges || !ranges.length) return false;
+  function fmt24(mins) {
+    if (mins === null) return '';
+    return pad2(Math.floor(mins / 60) % 24) + pad2(mins % 60);
+  }
+
+  /* A day's state: 'open' with ranges, 'closed', or 'byappt' (LibCal not-set). */
+  function readDay(entry) {
+    var state = { kind: 'closed', ranges: [], text: 'Closed' };
+    if (!entry || !entry.times) { state.kind = 'byappt'; state.text = 'By appointment'; return state; }
+    var status = entry.times.status;
+    if (status === 'not-set' || status === 'text') { state.kind = 'byappt'; state.text = 'By appointment'; return state; }
+    if (status === 'closed') return state;
+    var hrs = entry.times.hours || [];
+    for (var i = 0; i < hrs.length; i++) {
+      var from = parseToMinutes(hrs[i].from), to = parseToMinutes(hrs[i].to);
+      if (from === null || to === null) continue;
+      state.ranges.push({ from: from, to: to });
+    }
+    if (!state.ranges.length) {
+      /* Status says open but no parsable hours. Show the raw string rather
+         than silently claiming Closed. */
+      if (entry.rendered) { state.kind = 'byappt'; state.text = entry.rendered; }
+      return state;
+    }
+    state.kind = 'open';
+    state.text = state.ranges.map(function (r) {
+      var to = (r.to === 0 && r.from > 0) ? 1440 : r.to;  /* midnight close reads 2400 */
+      return fmt24(r.from) + ' – ' + fmt24(to);
+    }).join('  ·  ');
+    return state;
+  }
+
+  function isOpenNow(state) {
+    if (state.kind !== 'open') return false;
     var now = new Date();
     var nowMin = now.getHours() * 60 + now.getMinutes();
-    for (var i = 0; i < ranges.length; i++) {
-      var from = parseTimeToMinutes(ranges[i].from);
-      var to = parseTimeToMinutes(ranges[i].to);
-      if (from === null || to === null) continue;
-      if (to <= from) { // overnight range, e.g. 6pm–2am
-        if (nowMin >= from || nowMin < to) return true;
-      } else if (nowMin >= from && nowMin < to) {
-        return true;
-      }
+    for (var i = 0; i < state.ranges.length; i++) {
+      var f = state.ranges[i].from, t = state.ranges[i].to;
+      if (t <= f) { if (nowMin >= f || nowMin < t) return true; }      /* overnight */
+      else if (nowMin >= f && nowMin < t) return true;
     }
     return false;
   }
 
-  /* ── RENDER TODAY ── */
-  function renderToday(data) {
-    var locs = data.locations, html = '', anyOpen = false;
-    locs.forEach(function(loc) {
-      var open = isLocationOpen(loc);
-      if (open) anyOpen = true;
+  function closingTime(state) {
+    var now = new Date();
+    var nowMin = now.getHours() * 60 + now.getMinutes();
+    for (var i = 0; i < state.ranges.length; i++) {
+      var f = state.ranges[i].from, t = state.ranges[i].to;
+      if (t <= f) { if (nowMin >= f || nowMin < t) return t; }
+      else if (nowMin >= f && nowMin < t) return t;
+    }
+    return null;
+  }
+
+  /* Next opening, searching today's later ranges then forward through the week. */
+  function nextOpening(primaryWeek) {
+    if (!primaryWeek) return null;
+    var now = new Date();
+    var nowMin = now.getHours() * 60 + now.getMinutes();
+    var todayIdx = now.getDay();
+    for (var offset = 0; offset < 7; offset++) {
+      var idx = (todayIdx + offset) % 7;
+      var st = readDay(primaryWeek[DAY_KEYS[idx]]);
+      if (st.kind !== 'open') continue;
+      for (var i = 0; i < st.ranges.length; i++) {
+        var f = st.ranges[i].from;
+        if (offset === 0 && f <= nowMin) continue;
+        return { mins: f, offset: offset, dayIdx: idx };
+      }
+    }
+    return null;
+  }
+
+  function primaryOf(locs) {
+    for (var i = 0; i < locs.length; i++) {
+      if (!locs[i].parent_lid) return locs[i];
+    }
+    return locs[0];
+  }
+
+  /* ── TODAY, DERIVED FROM THE WEEKLY GRID ──
+     hours-today.json carries no date, only a weekday name, so a stalled
+     fetch-hours run leaves it silently a day behind. The weekly grid stamps
+     every entry with a real date, so match on today's date and fall back to
+     the today feed only when no entry matches. */
+  function isoToday() {
+    var n = new Date();
+    return n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
+  }
+
+  function todayFromWeekly(weekly) {
+    if (!weekly || !weekly.locations) return null;
+    var iso = isoToday(), out = [], matched = false;
+    weekly.locations.forEach(function (loc) {
+      if (!loc.weeks || !loc.weeks.length) return;
+      var week = loc.weeks[0], entry = null;
+      for (var i = 0; i < 7; i++) {
+        var e = week[DAY_KEYS[i]];
+        if (e && e.date === iso) { entry = e; break; }
+      }
+      if (entry) matched = true;
+      out.push({ name: loc.name, parent_lid: loc.parent_lid, state: readDay(entry) });
+    });
+    return matched ? out : null;
+  }
+
+  function fromTodayFeed(data) {
+    if (!data || !data.locations) return null;
+    var expected = DAY_KEYS[new Date().getDay()];
+    var fresh = true;
+    var out = data.locations.map(function (loc) {
+      if (loc.day && loc.day !== expected) fresh = false;
+      return { name: loc.name, parent_lid: loc.parent_lid, state: readDay(loc) };
+    });
+    return { rows: out, fresh: fresh };
+  }
+
+  function setStale(on) {
+    document.getElementById('stale-chip').className = on ? 'show' : '';
+  }
+
+  /* ── TODAY STRIP + HEADLINE ── */
+  function renderToday(rows) {
+    if (!rows || !rows.length) return;
+    var html = '';
+
+    rows.forEach(function (row) {
+      var st = row.state;
+      var cls = st.kind === 'open' ? (isOpenNow(st) ? 'open' : 'closed')
+              : st.kind === 'byappt' ? 'byappt' : 'closed';
+      var dotCls = st.kind === 'byappt' ? 'byappt' : (cls === 'open' ? 'open' : 'closed');
       html += '<div class="today-loc">' +
-        '<div class="dot ' + (open?'open':'closed') + '"></div>' +
-        '<span class="loc-name">' + loc.name + '</span>' +
-        '<span class="loc-hours ' + (open?'open':'closed') + '">' + fmtRendered(loc.rendered) + '</span>' +
-        '</div>';
+                '<div class="dot ' + dotCls + '"></div>' +
+                '<span class="loc-name">' + row.name + '</span>' +
+                '<span class="loc-hours ' + cls + '">' + st.text + '</span>' +
+              '</div>';
     });
     document.getElementById('today-locations').innerHTML = html;
 
-    var bar = document.getElementById('status-bar');
+    /* The headline follows the main library, not any-location-open. */
+    var primary = rows[0];
+    for (var i = 0; i < rows.length; i++) { if (!rows[i].parent_lid) { primary = rows[i]; break; } }
+    var pState = primary.state;
+    var open   = isOpenNow(pState);
+
+    var bar  = document.getElementById('status-bar');
     var icon = document.getElementById('status-icon');
     var text = document.getElementById('status-text');
-    if (anyOpen) {
+    var sub  = document.getElementById('status-sub');
+
+    if (open) {
       bar.className = '';
       icon.textContent = '✓';
       text.textContent = 'OPEN';
+      var close = closingTime(pState);
+      sub.textContent = close === null ? '' : 'Until ' + fmt24(close === 0 ? 1440 : close);
     } else {
       bar.className = 'closed';
       icon.textContent = '✕';
       text.textContent = 'CLOSED';
+      var nxt = weeklyCache ? nextOpening(weeklyCache) : null;
+      if (nxt) {
+        var when = nxt.offset === 0 ? 'Today'
+                 : nxt.offset === 1 ? 'Tomorrow'
+                 : DAY_SHORT[nxt.dayIdx];
+        sub.textContent = 'Opens ' + fmt24(nxt.mins) + ' ' + when;
+      } else {
+        sub.textContent = '';
+      }
     }
   }
 
-  /* ── RENDER WEEKLY ── */
+  /* ── WEEK GRID ── */
   function renderWeekly(data) {
-    var locs = data.locations;
-    if (!locs || !locs.length || !locs[0].weeks || !locs[0].weeks.length) return;
-    var week = locs[0].weeks[0];
-    var dayKeys = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    var todayName = dayKeys[new Date().getDay()];
+    var locs = (data && data.locations) || [];
+    if (!locs.length || !locs[0].weeks || !locs[0].weeks.length) return;
 
-    var headRow = '<tr><th class="row-label">Location</th>';
-    dayKeys.forEach(function(d) {
-      var dd = week[d];
-      var label = d.substring(0,3).toUpperCase();
-      if (dd && dd.date) {
-        var p = dd.date.split('-');
-        if (p.length === 3) label += '<br><span style="font-size:14px;font-weight:300;opacity:0.6">' + parseInt(p[1]) + '/' + parseInt(p[2]) + '</span>';
+    weeklyCache = locs[0].weeks[0];
+    var todayIdx = new Date().getDay();
+
+    var head = '<tr><th class="row-label">Location</th>';
+    for (var i = 0; i < 7; i++) {
+      var entry = weeklyCache[DAY_KEYS[i]];
+      var label = DAY_SHORT[i];
+      if (entry && entry.date) {
+        var p = entry.date.split('-');
+        if (p.length === 3) label += '<span class="daynum">' + parseInt(p[1], 10) + '/' + parseInt(p[2], 10) + '</span>';
       }
-      headRow += '<th' + (d===todayName?' class="today-col"':'') + '>' + label + '</th>';
-    });
-    headRow += '</tr>';
-    document.getElementById('week-head').innerHTML = headRow;
+      head += '<th' + (i === todayIdx ? ' class="today-col"' : '') + '>' + label + '</th>';
+    }
+    document.getElementById('week-head').innerHTML = head + '</tr>';
 
-    var bodyHTML = '', footnotes = [];
-    locs.forEach(function(loc) {
+    var body = '', notes = [];
+    locs.forEach(function (loc) {
       if (!loc.weeks || !loc.weeks.length) return;
-      var w = loc.weeks[0];
-      bodyHTML += '<tr><td class="row-label">' + loc.name + '</td>';
-      dayKeys.forEach(function(d) {
-        var dd = w[d];
-        var rendered = dd ? fmtRendered(dd.rendered) : '--';
-        var isClosed = rendered === 'Closed';
-        var style = isClosed ? ' style="color:#555"' : '';
-        bodyHTML += '<td' + (d===todayName?' class="today-col"':'') + style + '>' + rendered + '</td>';
-      });
-      bodyHTML += '</tr>';
-      if (loc.fn) footnotes.push(loc.fn);
+      var week = loc.weeks[0];
+      body += '<tr><td class="row-label">' + loc.name + '</td>';
+      for (var d = 0; d < 7; d++) {
+        var st = readDay(week[DAY_KEYS[d]]);
+        var cls = [];
+        if (d === todayIdx) cls.push('today-col');
+        if (st.kind === 'closed') cls.push('closed-cell');
+        if (st.kind === 'byappt') cls.push('byappt-cell');
+        body += '<td' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>' + st.text + '</td>';
+      }
+      body += '</tr>';
+      if (loc.fn) notes.push(loc.fn);
     });
-    document.getElementById('week-body').innerHTML = bodyHTML;
-    if (footnotes.length) document.getElementById('footnote').textContent = footnotes[0];
+    document.getElementById('week-body').innerHTML = body;
+    if (notes.length) document.getElementById('footnote').textContent = notes[0];
   }
 
-  /* ── LOAD DATA VIA XHR (broad Android compatibility) ── */
-  var BASE = 'https://raw.githubusercontent.com/USMALibrary/signage/data/data/';
-
-  function loadJSON(url, callback, errCallback) {
+  /* ── LOAD (XHR for broad Android/Tizen support) ── */
+  function loadJSON(url, ok, fail) {
     var xhr = new XMLHttpRequest();
     xhr.open('GET', url + '?v=' + Date.now(), true);
-    xhr.onreadystatechange = function() {
-      if (xhr.readyState === 4) {
-        if (xhr.status === 200) {
-          try { callback(JSON.parse(xhr.responseText)); }
-          catch(e) { if (errCallback) errCallback(); }
-        } else {
-          if (errCallback) errCallback();
-        }
-      }
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status === 200) {
+        try { ok(JSON.parse(xhr.responseText)); }
+        catch (e) { if (fail) fail(); }
+      } else if (fail) { fail(); }
     };
-    xhr.onerror = function() { if (errCallback) errCallback(); };
+    xhr.onerror = function () { if (fail) fail(); };
     xhr.send();
   }
 
+  function todayUnavailable() {
+    document.getElementById('today-locations').textContent = 'Hours unavailable';
+    document.getElementById('status-text').textContent = 'SEE STAFF';
+    document.getElementById('status-icon').textContent = '⬤';
+    document.getElementById('status-sub').textContent = '';
+    setStale(true);
+  }
+
   function loadData() {
-    loadJSON(BASE + 'hours-today.json', renderToday, function() {
-      document.getElementById('today-locations').textContent = 'Hours unavailable';
-      document.getElementById('status-text').textContent = 'SEE STAFF';
-    });
-    loadJSON(BASE + 'hours-weekly.json', renderWeekly, function() {
-      document.getElementById('week-body').innerHTML = '<tr><td colspan="8" style="color:#555;padding:20px">Weekly hours unavailable</td></tr>';
+    loadJSON(BASE + 'hours-weekly.json', function (weekly) {
+      renderWeekly(weekly);
+      var rows = todayFromWeekly(weekly);
+      if (rows) { setStale(false); renderToday(rows); return; }
+      /* Weekly grid does not cover today. Fall back and flag it. */
+      setStale(true);
+      loadJSON(BASE + 'hours-today.json', function (data) {
+        var r = fromTodayFeed(data);
+        if (r) renderToday(r.rows); else todayUnavailable();
+      }, todayUnavailable);
+    }, function () {
+      document.getElementById('week-body').innerHTML =
+        '<tr><td colspan="8" style="color:#555;padding:24px 14px;text-align:left">Weekly hours unavailable</td></tr>';
+      loadJSON(BASE + 'hours-today.json', function (data) {
+        var r = fromTodayFeed(data);
+        if (!r) { todayUnavailable(); return; }
+        setStale(!r.fresh);
+        renderToday(r.rows);
+      }, todayUnavailable);
     });
   }
 
+  updateClock();
+  setInterval(updateClock, 15000);
   loadData();
   setInterval(loadData, 900000);
+}());
 </script>
+
 </body>
 </html>
