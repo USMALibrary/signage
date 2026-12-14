@@ -2,7 +2,11 @@ name: Fetch Library Hours
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # Every 30 minutes, offset off the hour. A */15 schedule was being dropped
+    # by GitHub's scheduler in this repo (340+ commits/day); hours do not change
+    # minute to minute, so a slower, staggered cadence is both sufficient and
+    # less likely to be deprioritized.
+    - cron: '11,41 * * * *'
   workflow_dispatch:
 
 jobs:
@@ -17,15 +21,80 @@ jobs:
         with:
           ref: data
 
-      - name: Fetch today's hours
+      - name: Fetch hours from LibCal
         run: |
-          curl -s "https://usma.libcal.com/api_hours_today.php?iid=4846&lid=0&format=json&systemTime=0" \
-            -o data/hours-today.json
+          set -euo pipefail
+          curl -sS --fail --retry 3 --retry-delay 5 \
+            "https://usma.libcal.com/api_hours_today.php?iid=4846&lid=0&format=json&systemTime=0" \
+            -o /tmp/hours-today.new.json
+          curl -sS --fail --retry 3 --retry-delay 5 \
+            "https://usma.libcal.com/api_hours_grid.php?iid=4846&lid=0&format=json&weeks=1&systemTime=0" \
+            -o /tmp/hours-weekly.new.json
 
-      - name: Fetch weekly hours
+      - name: Stamp fetched_at and write only when warranted
         run: |
-          curl -s "https://usma.libcal.com/api_hours_grid.php?iid=4846&lid=0&format=json&weeks=1&systemTime=0" \
-            -o data/hours-weekly.json
+          python3 - <<'PY'
+          import datetime, json, sys
+
+          # Rewrite on every content change, and otherwise at most once every
+          # HEARTBEAT_HOURS, so fetched_at stays a usable liveness signal for the
+          # signs without committing on every single run.
+          HEARTBEAT_HOURS = 3
+
+          now = datetime.datetime.now(datetime.timezone.utc)
+          stamp = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+          names = ('hours-today', 'hours-weekly')
+
+          def core(doc):
+              d = dict(doc)
+              d.pop('fetched_at', None)
+              return json.dumps(d, sort_keys=True)
+
+          # Phase 1: load and validate BOTH payloads before touching anything on
+          # disk, so a failure on the second file cannot leave the first rewritten.
+          # An error page or truncated response must never overwrite a good feed.
+          fetched = {}
+          for name in names:
+              try:
+                  with open('/tmp/%s.new.json' % name) as f:
+                      doc = json.load(f)
+              except ValueError as e:
+                  sys.exit('%s: response is not JSON (%s); refusing to write' % (name, e))
+              if not isinstance(doc, dict) or not doc.get('locations'):
+                  sys.exit('%s: no locations in response; refusing to write' % name)
+              fetched[name] = doc
+
+          # Phase 2: write.
+          for name in names:
+              new = fetched[name]
+              path = 'data/%s.json' % name
+              try:
+                  with open(path) as f:
+                      cur = json.load(f)
+              except Exception:
+                  cur = None
+
+              content_changed = cur is None or core(cur) != core(new)
+
+              due = True
+              if cur and cur.get('fetched_at'):
+                  try:
+                      prev = datetime.datetime.strptime(
+                          cur['fetched_at'], '%Y-%m-%dT%H:%M:%SZ'
+                      ).replace(tzinfo=datetime.timezone.utc)
+                      due = (now - prev) >= datetime.timedelta(hours=HEARTBEAT_HOURS)
+                  except ValueError:
+                      due = True
+
+              if content_changed or due:
+                  new['fetched_at'] = stamp
+                  with open(path, 'w') as f:
+                      json.dump(new, f, separators=(',', ':'))
+                  print('%s: written (content_changed=%s heartbeat_due=%s)'
+                        % (name, content_changed, due))
+              else:
+                  print('%s: no change, skipped' % name)
+          PY
 
       - name: Commit and push if changed
         run: |
