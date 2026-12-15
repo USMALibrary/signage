@@ -9,6 +9,11 @@ opened full-screen on lobby/kiosk displays (TVs, portrait monitors) and left run
 build step, no bundler, no package.json, and no test suite. Each `.html` file is a complete
 standalone page: inline `<style>` and inline `<script>`, no shared JS/CSS files, no framework.
 
+The one exception to "no test suite" is `tests/feed_git.Tests.ps1`: Pester 5 regression tests for
+`feed_git.ps1` (the git plumbing the Windows relay feeds dot-source), run on `windows-latest` under both
+Windows PowerShell 5.1 and pwsh by `.github/workflows/feed-git-tests.yml`. Run locally on Windows with
+`Invoke-Pester -Path tests -Output Detailed`.
+
 ## Architecture: two-branch split
 
 - **`main`** — the HTML pages themselves, served via GitHub Pages at

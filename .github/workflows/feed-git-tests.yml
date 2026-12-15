@@ -1,0 +1,69 @@
+name: Feed git helper tests
+
+# Pester regression tests for feed_git.ps1, which the Windows relay host
+# dot-sources from every scheduled feed script. Runs under Windows PowerShell
+# 5.1 (what Task Scheduler launches in production) and under pwsh.
+on:
+  push:
+    branches: [main, data]
+    paths:
+      - 'feed_git.ps1'
+      - 'tests/**'
+      - '.github/workflows/feed-git-tests.yml'
+  pull_request:
+    paths:
+      - 'feed_git.ps1'
+      - 'tests/**'
+      - '.github/workflows/feed-git-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pester:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Pester 5
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $have = Get-Module -ListAvailable Pester | Where-Object { $_.Version -ge [version]'5.5.0' }
+          if (-not $have) {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+            Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -Force -SkipPublisherCheck
+          }
+          Get-Module -ListAvailable Pester | Select-Object Name, Version, Path | Format-Table -AutoSize
+
+      - name: Run tests
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSVersionTable.PSVersion
+          git --version
+          Import-Module Pester -MinimumVersion 5.5.0
+          $c = New-PesterConfiguration
+          $c.Run.Path = 'tests'
+          $c.Run.Exit = $true
+          $c.Output.Verbosity = 'Detailed'
+          $c.TestResult.Enabled = $true
+          $c.TestResult.OutputPath = 'pester-${{ matrix.shell }}.xml'
+          Invoke-Pester -Configuration $c
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pester-${{ matrix.shell }}
+          path: pester-${{ matrix.shell }}.xml
+          if-no-files-found: ignore
