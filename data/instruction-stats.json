@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-15T07:31:52.850369+00:00",
+  "updated": "2026-12-15T12:58:20.752608+00:00",
   "calendarId": 20048,
   "today": {
     "date": "2026-12-15",
     "count": 0,
     "sessions": [],
-    "next": null
+    "next": {
+      "title": "RS103 - Information Literacy Instruction (Wilby)(Erin)(A2)CEP Classroom",
+      "time": "7:40 AM",
+      "date": "2027-01-21",
+      "dateDisplay": "Thu Jan 21",
+      "status": "upcoming"
+    }
   },
   "thisWeek": {
     "startDate": "2026-12-14",
@@ -15,5 +21,60 @@
     "label": "Fall 2026",
     "startDate": "2026-07-01",
     "count": 149
+  },
+  "upcoming": {
+    "startDate": "2026-12-16",
+    "days": 180,
+    "count": 6,
+    "events": [
+      {
+        "title": "RS103 - Information Literacy Instruction (Wilby)(Erin)(A2)CEP Classroom",
+        "start": "2027-01-21T07:40:00-05:00",
+        "date": "2027-01-21",
+        "dateDisplay": "Thu Jan 21",
+        "time": "7:40 AM",
+        "location": "Other Location"
+      },
+      {
+        "title": "RS103 - Information Literacy Instruction (Wilby)(Erin)(C2)CEP Classroom",
+        "start": "2027-01-21T09:50:00-05:00",
+        "date": "2027-01-21",
+        "dateDisplay": "Thu Jan 21",
+        "time": "9:50 AM",
+        "location": "Other Location"
+      },
+      {
+        "title": "RS103 - Information Literacy Instruction (Wilby)(Erin)(D2)CEP Classroom",
+        "start": "2027-01-21T10:55:00-05:00",
+        "date": "2027-01-21",
+        "dateDisplay": "Thu Jan 21",
+        "time": "10:55 AM",
+        "location": "Other Location"
+      },
+      {
+        "title": "HI108W - Information Literacy Instruction (Toum)(Erin)(G1)JH514",
+        "start": "2027-01-27T07:40:00-05:00",
+        "date": "2027-01-27",
+        "dateDisplay": "Wed Jan 27",
+        "time": "7:40 AM",
+        "location": ""
+      },
+      {
+        "title": "HI108W - Information Literacy Instruction (Toum)(Erin)(J2)JH514",
+        "start": "2027-01-28T12:45:00-05:00",
+        "date": "2027-01-28",
+        "dateDisplay": "Thu Jan 28",
+        "time": "12:45 PM",
+        "location": ""
+      },
+      {
+        "title": "HI108W - Information Literacy Instruction (Toum)(Erin)(L2)JH514",
+        "start": "2027-01-28T14:55:00-05:00",
+        "date": "2027-01-28",
+        "dateDisplay": "Thu Jan 28",
+        "time": "2:55 PM",
+        "location": ""
+      }
+    ]
   }
 }
