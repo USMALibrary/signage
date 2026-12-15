@@ -117,7 +117,12 @@ Every signage page follows the same unwritten template — match it when adding 
 - Color-coded status conventions to reuse: green = OK/clear/open, red/`--alert` = help needed/error
   (usually with a `pulse` animation), amber = stale data warning, gold = brand/neutral emphasis.
 - "STALE" badges: most panels compare `data.updated` against `Date.now()` and flag data older than
-  ~15–30 minutes rather than silently showing outdated numbers.
+  ~15–30 minutes rather than silently showing outdated numbers. On `admin-office*.html` the
+  laptop-pushed feeds (PaperCut, Vea, OneDrive kiosk/on-call) go through `isFeedDelayed()` with
+  per-feed limits in `FEED_MAX_AGE_MIN`: past the limit the panel shows an amber "Data delayed"
+  line, dims its numbers and swaps a green ALL CLEAR for an amber DELAYED badge.
+  `.github/workflows/feed-freshness.yml` (hourly, runs from `main`) also opens a "Sign data feeds
+  delayed" issue when any of those feeds is over 2 hours old, and closes it on recovery.
 
 ## Working on a page
 

@@ -1,0 +1,68 @@
+name: Feed Freshness Check
+
+# Opens an issue when a laptop-pushed feed on the data branch (PaperCut, Vea
+# visitor count, OneDrive kiosk/on-call relay) stops updating, and closes it
+# once the feed recovers. GitHub only delivers some of this repo's scheduled
+# runs, which is fine here: the limits are hours, not minutes.
+#
+# Runs from main and only reads the data branch, so unlike the fetch
+# workflows its script does not need a copy on data.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: feed-freshness
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Read feed files from the data branch
+        run: |
+          git fetch --depth=1 origin data
+          mkdir -p feeds
+          for f in papercut-status.json visitor-count.json kiosk-requests.json; do
+            git show "FETCH_HEAD:data/$f" > "feeds/$f" || echo "missing: $f"
+          done
+
+      - name: Check freshness
+        id: check
+        run: |
+          python3 scripts/check_feed_freshness.py feeds | tee report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open, update or close the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STALE: ${{ steps.check.outputs.stale }}
+          STALE_FEEDS: ${{ steps.check.outputs.stale_feeds }}
+        run: |
+          TITLE="Sign data feeds delayed"
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          printf '%s\n\n_Last checked by [this run](%s)._\n' "$(cat report.md)" "$RUN_URL" > body.md
+
+          ISSUE=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" \
+            --jq "[.[] | select(.pull_request == null and .title == \"$TITLE\")][0].number // empty")
+
+          if [ "$STALE" = "true" ]; then
+            if [ -z "$ISSUE" ]; then
+              gh api "repos/${{ github.repository }}/issues" -f title="$TITLE" -F body=@body.md --jq .html_url
+            else
+              # Refresh the table in place; no new notification per run.
+              gh api -X PATCH "repos/${{ github.repository }}/issues/$ISSUE" -F body=@body.md --jq .html_url
+            fi
+            echo "::warning::Delayed feeds: $STALE_FEEDS"
+          elif [ -n "$ISSUE" ]; then
+            gh api "repos/${{ github.repository }}/issues/$ISSUE/comments" -f body="All feeds are updating again. Closing. ([run]($RUN_URL))" > /dev/null
+            gh api -X PATCH "repos/${{ github.repository }}/issues/$ISSUE" -f state=closed -f state_reason=completed --jq .html_url
+          fi
