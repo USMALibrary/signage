@@ -9,7 +9,10 @@ Requires env vars:
 
 Optionally:
   LIBCAL_INSTRUCTION_CAL_ID  (default: 20048)
-  SEMESTER_START              (default: auto-detect Aug 1 or Jan 15)
+  SEMESTER_START              (default: auto-detect Jul 1 or Jan 15)
+  LOOKAHEAD_DAYS              (default: 180) how far ahead to look for the
+                              next session, so the next semester's bookings
+                              show up during the break
 """
 
 import json
@@ -22,6 +25,8 @@ from urllib.error import HTTPError
 
 BASE = "https://usma.libcal.com/api/1.1"
 CAL_ID = int(os.environ.get("LIBCAL_INSTRUCTION_CAL_ID", "20048"))
+LOOKAHEAD_DAYS = max(1, min(365, int(os.environ.get("LOOKAHEAD_DAYS", "180"))))
+UPCOMING_LIST_MAX = 10
 OUTPUT = os.path.join(os.path.dirname(__file__), "data", "instruction-stats.json")
 
 
@@ -158,9 +163,13 @@ def main():
     semester_start = get_semester_start(today)
     days_since_start = (today - datetime.strptime(semester_start, "%Y-%m-%d")).days
     if days_since_start < 0:
-        days_since_start = 0
-    print(f"Fetching semester events ({semester_start} + {days_since_start} days)...")
-    semester_events = fetch_events(token, CAL_ID, semester_start, days=days_since_start)
+        # Jan 1-14: spring hasn't started yet, so nothing has been taught in it.
+        # (Previously this fetched Jan 15 itself, a future date.)
+        print(f"Semester starts {semester_start}; nothing taught yet")
+        semester_events = []
+    else:
+        print(f"Fetching semester events ({semester_start} + {days_since_start} days)...")
+        semester_events = fetch_events(token, CAL_ID, semester_start, days=days_since_start)
     print(f"  Found {len(semester_events)} events this semester")
 
     # ── BUILD TODAY'S SESSION LIST ──
@@ -215,37 +224,59 @@ def main():
             }
             break
 
-    if not next_session:
-        # Nothing left today — look ahead up to 14 days
-        tomorrow = today + timedelta(days=1)
-        tomorrow_str = tomorrow.strftime("%Y-%m-%d")
-        print(f"No upcoming sessions today, looking ahead 14 days from {tomorrow_str}...")
-        upcoming = fetch_events(token, CAL_ID, tomorrow_str, days=13)
-        if upcoming:
-            # Sort by start time and take the first
-            upcoming.sort(key=lambda e: e.get("start", e.get("date", {}).get("start", "")))
-            nxt = upcoming[0]
-            nxt_start = nxt.get("start", nxt.get("date", {}).get("start", ""))
-            nxt_title = nxt.get("title", "Untitled")
-            # Format the date nicely
-            try:
-                nxt_dt = datetime.fromisoformat(nxt_start)
-                days_away = (nxt_dt.date() - today.date()).days
-                day_names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-                if days_away == 1:
-                    date_display = "Tomorrow"
-                else:
-                    date_display = day_names[nxt_dt.weekday()] + " " + nxt_dt.strftime("%b %-d")
-            except Exception:
-                date_display = ""
-            next_session = {
-                "title": nxt_title,
-                "time": fmt_time_12h(nxt_start),
-                "date": nxt_start[:10] if len(nxt_start) >= 10 else "",
-                "dateDisplay": date_display,
-                "status": "upcoming",
-            }
-            print(f"  Next session: {nxt_title} on {date_display}")
+    # ── UPCOMING (after today) ──
+    # Look well past the end of the term so that during breaks the next
+    # semester's first bookings are captured (the old 14-day window returned
+    # nothing from mid-December until mid-January).
+    def ev_start(e):
+        return e.get("start", e.get("date", {}).get("start", ""))
+
+    tomorrow = today + timedelta(days=1)
+    tomorrow_str = tomorrow.strftime("%Y-%m-%d")
+    print(f"Fetching upcoming events ({tomorrow_str} + {LOOKAHEAD_DAYS - 1} days)...")
+    upcoming_events = fetch_events(token, CAL_ID, tomorrow_str, days=LOOKAHEAD_DAYS - 1)
+    upcoming_events.sort(key=ev_start)
+    print(f"  Found {len(upcoming_events)} upcoming events")
+
+    day_names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+    def date_display_for(start):
+        try:
+            dt = datetime.fromisoformat(start)
+            days_away = (dt.date() - today.date()).days
+            if days_away == 1:
+                return "Tomorrow"
+            return day_names[dt.weekday()] + " " + dt.strftime("%b %-d")
+        except Exception:
+            return ""
+
+    upcoming_list = []
+    for ev in upcoming_events[:UPCOMING_LIST_MAX]:
+        st = ev_start(ev)
+        loc = ev.get("location")
+        if isinstance(loc, dict):
+            loc = loc.get("name", "")
+        elif not isinstance(loc, str):
+            loc = ""
+        upcoming_list.append({
+            "title": ev.get("title", "Untitled"),
+            "start": st,
+            "date": st[:10] if len(st) >= 10 else "",
+            "dateDisplay": date_display_for(st),
+            "time": fmt_time_12h(st),
+            "location": loc,
+        })
+
+    if not next_session and upcoming_list:
+        u = upcoming_list[0]
+        next_session = {
+            "title": u["title"],
+            "time": u["time"],
+            "date": u["date"],
+            "dateDisplay": u["dateDisplay"],
+            "status": "upcoming",
+        }
+        print(f"  Next session: {u['title']} on {u['dateDisplay']}")
 
     # ── SEMESTER LABEL ──
     semester_label = "Fall" if today.month >= 7 else "Spring"
@@ -269,6 +300,12 @@ def main():
             "startDate": semester_start,
             "count": len(semester_events),
         },
+        "upcoming": {
+            "startDate": tomorrow_str,
+            "days": LOOKAHEAD_DAYS,
+            "count": len(upcoming_events),
+            "events": upcoming_list,
+        },
     }
 
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
@@ -276,7 +313,8 @@ def main():
         json.dump(output, f, indent=2)
 
     print(f"\nSummary: {len(today_events)} today, {len(week_events)} this week, "
-          f"{len(semester_events)} {semester_label}")
+          f"{len(semester_events)} {semester_label}, "
+          f"{len(upcoming_events)} upcoming in next {LOOKAHEAD_DAYS} days")
     print(f"Wrote {OUTPUT}")
 
 
