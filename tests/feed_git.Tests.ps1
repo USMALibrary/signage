@@ -21,11 +21,15 @@ BeforeAll {
 
     function Invoke-NativeGit {
         param([string]$Repo, [string[]]$GitArgs)
+        # Windows PowerShell 5.1 turns redirected native stderr into error
+        # records, which throw under Pester's Stop preference.
+        $ErrorActionPreference = 'Continue'
         $out = & git -C $Repo @GitArgs 2>&1
         [pscustomobject]@{ ExitCode = $LASTEXITCODE; Output = ($out -join "`n") }
     }
 
     function New-FeedFixture {
+        $ErrorActionPreference = 'Continue'
         $root   = Join-Path $TestDrive ([guid]::NewGuid().ToString('N'))
         $origin = Join-Path $root 'origin.git'
         $work   = Join-Path $root 'work'
@@ -72,6 +76,7 @@ $Body
         $path = Join-Path $TestDrive ("harness-{0}.ps1" -f [guid]::NewGuid().ToString('N'))
         Set-Content -LiteralPath $path -Value $script -Encoding UTF8
 
+        $ErrorActionPreference = 'Continue'
         $out  = & $script:Shell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $path 2>&1
         $code = $LASTEXITCODE
         $text = ($out | ForEach-Object { "$_" }) -join "`n"
