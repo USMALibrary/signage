@@ -192,6 +192,16 @@
     animation: pulse 1.5s infinite;
   }
 
+  /* Feed delayed: the relay that writes this panel's JSON has stopped
+     updating it. Amber (house stale colour), no pulse: it is a heads-up,
+     not an alarm. The last known values stay visible but dimmed. */
+  .help-badge.delayed {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.12);
+  }
+  .feed-dim { opacity: 0.4; }
+  .feed-delayed-note { color: #f59e0b !important; }
+
   @keyframes pulse {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.4; }
@@ -684,6 +694,52 @@
     return h + ':' + m + ' ' + ampm;
   }
 
+  /* ── FEED FRESHNESS ──
+     The PaperCut, Vea and OneDrive (kiosk / on-call) feeds are pushed from a
+     Windows laptop. If that box stops, raw.githubusercontent.com keeps serving
+     the last file forever, so each panel compares the file's "updated" stamp
+     with the clock and shows "Data delayed" past these limits. Each limit is
+     roughly two missed runs of that feed's schedule. A missing or unreadable
+     stamp counts as delayed. */
+  var FEED_MAX_AGE_MIN = {
+    papercut: 25, // pushed every 10 min
+    visitors: 40, // pushed every 15 min
+    kiosk: 40     // OneDrive file rewritten every 15 min; also the on-call heartbeat
+  };
+
+  function isFeedDelayed(updated, feed) {
+    var t = updated ? new Date(updated).getTime() : NaN;
+    if (isNaN(t)) return true;
+    return (Date.now() - t) > FEED_MAX_AGE_MIN[feed] * 60 * 1000;
+  }
+
+  /* Time if today, otherwise date + time, so a feed frozen for days does not
+     read like it updated this morning. */
+  function fmtStamp(timeStr) {
+    var d = timeStr ? new Date(timeStr) : null;
+    if (!d || isNaN(d.getTime())) return 'unknown';
+    if (d.toDateString() === new Date().toDateString()) return fmtTime(timeStr);
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return months[d.getMonth()] + ' ' + d.getDate() + ', ' + fmtTime(timeStr);
+  }
+
+  /* Footer line under a panel section: "Updated 9:57 AM" or, when delayed,
+     "Data delayed · last update Dec 12, 9:57 AM". */
+  function renderUpdatedLine(el, updated, delayed) {
+    el.textContent = delayed
+      ? 'Data delayed \u00b7 last update ' + fmtStamp(updated)
+      : 'Updated ' + fmtStamp(updated);
+    el.classList.toggle('feed-delayed-note', delayed);
+    el.style.color = '';
+  }
+
+  function dimIds(ids, on) {
+    ids.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle('feed-dim', on);
+    });
+  }
+
   function fmtRendered(r) {
     if (!r || r === 'Closed') return 'Closed';
     // If already in 24-hour format (HH:MM), just clean up the separator
@@ -714,7 +770,7 @@
     var nameEl = document.getElementById('on-call-name');
     var dotEl = document.querySelector('.on-call-dot');
     if (!nameEl) return;
-    nameEl.textContent = (onCallName || 'Not set') + (oneDriveStale ? ' (STALE)' : '');
+    nameEl.textContent = (onCallName || 'Not set') + (oneDriveStale ? ' \u00b7 delayed' : '');
     nameEl.style.color = oneDriveStale ? '#f59e0b' : '';
     if (dotEl) {
       dotEl.style.background = oneDriveStale ? '#f59e0b' : '';
@@ -941,18 +997,17 @@
         occEl.textContent = occ.toLocaleString();
       }
 
-      if (data.updated) {
-        var updated = new Date(data.updated);
-        var age = Date.now() - updated.getTime();
-        var timeStr = fmtTime(data.updated);
-        if (age > 30 * 60 * 1000) {
-          updEl.textContent = timeStr + ' (STALE)';
-          updEl.style.color = '#f59e0b';
-        } else {
-          updEl.textContent = timeStr;
-          updEl.style.color = '';
-        }
-      }
+      var delayed = isFeedDelayed(data.updated, 'visitors');
+      updEl.textContent = fmtStamp(data.updated) + (delayed ? ' \u00b7 delayed' : '');
+      updEl.classList.toggle('feed-delayed-note', delayed);
+      dimIds(['visitor-count', 'occupancy-count'], delayed);
+    }, function() {
+      /* Couldn't reach the feed: keep the last numbers but stop presenting
+         them as current. */
+      var updEl = document.getElementById('visitor-updated');
+      updEl.textContent = 'Feed unavailable';
+      updEl.classList.add('feed-delayed-note');
+      dimIds(['visitor-count', 'occupancy-count'], true);
     });
   }
 
@@ -1033,8 +1088,13 @@
       var issues = printers.filter(function(p) { return p.status !== 'OK'; });
       var totalHeld = printers.reduce(function(sum, p) { return sum + (p.heldJobsCount || 0); }, 0);
 
+      var delayed = isFeedDelayed(data.updated, 'papercut');
       var badge = document.getElementById('print-status-badge');
-      if (issues.length === 0) {
+      if (delayed) {
+        /* Don't show a green ALL CLEAR (or a stale error) from old data. */
+        badge.textContent = 'DELAYED';
+        badge.className = 'help-badge delayed';
+      } else if (issues.length === 0) {
         badge.textContent = 'ALL CLEAR';
         badge.className = 'help-badge clear';
       } else {
@@ -1071,13 +1131,8 @@
         listEl.innerHTML = html;
       }
 
-      if (data.updated) {
-        var age = Date.now() - new Date(data.updated).getTime();
-        var stale = age > 15 * 60 * 1000;
-        document.getElementById('print-updated').textContent =
-          'Updated ' + fmtTime(data.updated) + (stale ? ' (STALE)' : '');
-        document.getElementById('print-updated').style.color = stale ? '#f59e0b' : '';
-      }
+      renderUpdatedLine(document.getElementById('print-updated'), data.updated, delayed);
+      dimIds(['print-pages-60min', 'print-queue-count', 'print-issue-list'], delayed);
     }, function() {
       document.getElementById('print-status-badge').textContent = 'NO DATA';
       document.getElementById('print-status-badge').className = 'help-badge alert';
@@ -1116,19 +1171,18 @@
         });
         el.innerHTML = html;
       }
-      var u = document.getElementById('hd-updated');
-      if (data.updated) {
-        var stale = (Date.now() - new Date(data.updated).getTime()) > 30 * 60 * 1000;
-        u.textContent = 'Updated ' + fmtTime(data.updated) + (stale ? ' (STALE)' : '');
-        u.style.color = stale ? '#f59e0b' : '';
-        /* Same OneDrive -> relay path as on-call.json, so this doubles as the
-           heartbeat for the On Call row in the Staff & Hours panel. */
-        oneDriveStale = stale;
-        renderOnCall();
-      }
+      var delayed = isFeedDelayed(data.updated, 'kiosk');
+      renderUpdatedLine(document.getElementById('hd-updated'), data.updated, delayed);
+      dimIds(['hd-totals', 'hd-recent'], delayed);
+      /* Same OneDrive -> relay path as on-call.json, so this doubles as the
+         heartbeat for the On Call row in the Staff & Hours panel. */
+      oneDriveStale = delayed;
+      renderOnCall();
     }, function() {
       document.getElementById('hd-recent').innerHTML = '<div class="no-events" style="font-size:15px;">Help desk feed unavailable</div>';
       ['hd-open','hd-done','hd-nopatron','hd-auto'].forEach(function(id) { document.getElementById(id).textContent = '--'; });
+      oneDriveStale = true;
+      renderOnCall();
     });
   }
 
