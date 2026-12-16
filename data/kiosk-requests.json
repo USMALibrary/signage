@@ -1,13 +1,19 @@
 ﻿{
-    "updated":  "2026-12-16T00:15:02Z",
+    "updated":  "2026-12-16T00:30:03Z",
     "today":  {
-                  "open":  0,
+                  "open":  1,
                   "completed":  1,
                   "noPatron":  0,
                   "autoClosed":  1,
-                  "total":  2
+                  "total":  3
               },
     "recent":  [
+                   {
+                       "time":  "2026-12-16T00:24:22Z",
+                       "type":  "General question",
+                       "status":  "New",
+                       "state":  "open"
+                   },
                    {
                        "time":  "2026-12-15T18:05:22Z",
                        "type":  "Help finding a book",
