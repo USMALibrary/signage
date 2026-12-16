@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-16T11:41:25.198397+00:00",
+  "updated": "2026-12-16T19:52:46.937487+00:00",
   "date": "2026-12-16",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 5,
+  "count": 6,
   "bookings": [
     {
       "room": "JH 423",
@@ -36,6 +36,17 @@
       "toDisplay": "12:00 PM",
       "title": "USMA COMMSYNC Meeting",
       "nickname": "USMA COMMSYNC Meeting",
+      "status": "Mediated Approved"
+    },
+    {
+      "room": "JH 303",
+      "category": "Collaborative Rooms",
+      "from": "2026-12-16T13:00:00-05:00",
+      "to": "2026-12-16T13:30:00-05:00",
+      "fromDisplay": "1:00 PM",
+      "toDisplay": "1:30 PM",
+      "title": "Meeting",
+      "nickname": "Meeting",
       "status": "Mediated Approved"
     },
     {
