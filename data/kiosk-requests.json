@@ -1,8 +1,8 @@
 ﻿{
-    "updated":  "2026-12-16T00:30:03Z",
+    "updated":  "2026-12-16T00:45:02Z",
     "today":  {
-                  "open":  1,
-                  "completed":  1,
+                  "open":  0,
+                  "completed":  2,
                   "noPatron":  0,
                   "autoClosed":  1,
                   "total":  3
@@ -11,8 +11,8 @@
                    {
                        "time":  "2026-12-16T00:24:22Z",
                        "type":  "General question",
-                       "status":  "New",
-                       "state":  "open"
+                       "status":  "Completed",
+                       "state":  "done"
                    },
                    {
                        "time":  "2026-12-15T18:05:22Z",
