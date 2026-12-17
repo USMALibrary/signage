@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-16T19:52:27.648280+00:00",
+  "updated": "2026-12-17T01:22:27.470062+00:00",
   "calendarId": 20048,
   "today": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "count": 0,
     "sessions": [],
     "next": {
@@ -23,7 +23,7 @@
     "count": 149
   },
   "upcoming": {
-    "startDate": "2026-12-17",
+    "startDate": "2026-12-18",
     "days": 180,
     "count": 6,
     "events": [
