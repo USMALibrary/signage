@@ -208,5 +208,11 @@
   "sessions": 202,
   "bots": 113,
   "human": 89
+ },
+ {
+  "date": "2026-12-16",
+  "sessions": 374,
+  "bots": 26,
+  "human": 348
  }
 ]
