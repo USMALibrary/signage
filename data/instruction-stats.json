@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-17T16:26:46.758578+00:00",
+  "updated": "2026-12-17T20:44:00.673543+00:00",
   "calendarId": 20048,
   "today": {
     "date": "2026-12-17",
     "count": 0,
     "sessions": [],
     "next": {
-      "title": "RS103 - Information Literacy Instruction (Wilby)(Erin)(A2)CEP Classroom",
-      "time": "7:40 AM",
-      "date": "2027-01-21",
-      "dateDisplay": "Thu Jan 21",
+      "title": "HI105 - ASC Instruction (Shumar)(Doug)(I2)(Cullum Memorial)",
+      "time": "10:35 AM",
+      "date": "2027-01-19",
+      "dateDisplay": "Tue Jan 19",
       "status": "upcoming"
     }
   },
@@ -25,8 +25,32 @@
   "upcoming": {
     "startDate": "2026-12-18",
     "days": 180,
-    "count": 6,
+    "count": 11,
     "events": [
+      {
+        "title": "HI105 - ASC Instruction (Shumar)(Doug)(I2)(Cullum Memorial)",
+        "start": "2027-01-19T10:35:00-05:00",
+        "date": "2027-01-19",
+        "dateDisplay": "Tue Jan 19",
+        "time": "10:35 AM",
+        "location": "Memorial Room - All Tables"
+      },
+      {
+        "title": "HI105 - ASC Instruction (Shumar)(Doug)(J2)(Cullum Memorial)",
+        "start": "2027-01-19T12:45:00-05:00",
+        "date": "2027-01-19",
+        "dateDisplay": "Tue Jan 19",
+        "time": "12:45 PM",
+        "location": "Memorial Room - All Tables"
+      },
+      {
+        "title": "HI105 - ASC Instruction (Shumar)(Doug)(J1)(Cullum Memorial)",
+        "start": "2027-01-20T12:45:00-05:00",
+        "date": "2027-01-20",
+        "dateDisplay": "Wed Jan 20",
+        "time": "12:45 PM",
+        "location": "Memorial Room - All Tables"
+      },
       {
         "title": "RS103 - Information Literacy Instruction (Wilby)(Erin)(A2)CEP Classroom",
         "start": "2027-01-21T07:40:00-05:00",
@@ -74,6 +98,14 @@
         "dateDisplay": "Thu Jan 28",
         "time": "2:55 PM",
         "location": ""
+      },
+      {
+        "title": "HI302 - ASC Instruction (Abenes)(TBD)(G1)(Cullum Memorial)",
+        "start": "2027-04-28T07:40:00-04:00",
+        "date": "2027-04-28",
+        "dateDisplay": "Wed Apr 28",
+        "time": "7:40 AM",
+        "location": "Memorial Room - All Tables"
       }
     ]
   }
