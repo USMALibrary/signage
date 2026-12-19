@@ -1,53 +1,8 @@
 {
-  "updated": "2026-12-18T23:51:01.374515+00:00",
-  "date": "2026-12-18",
+  "updated": "2026-12-19T02:44:04.037283+00:00",
+  "date": "2026-12-19",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 4,
-  "bookings": [
-    {
-      "room": "JH 423",
-      "category": "Classrooms",
-      "from": "2026-12-18T07:00:00-05:00",
-      "to": "2026-12-18T11:30:00-05:00",
-      "fromDisplay": "7:00 AM",
-      "toDisplay": "11:30 AM",
-      "title": "",
-      "nickname": "",
-      "status": "Confirmed"
-    },
-    {
-      "room": "*JH - Haig Room & All 6th Floor Spaces",
-      "category": "Sixth Floor & Haig Room",
-      "from": "2026-12-18T12:00:00-05:00",
-      "to": "2026-12-18T13:30:00-05:00",
-      "fromDisplay": "12:00 PM",
-      "toDisplay": "1:30 PM",
-      "title": "Dean\u2019s Staff Social",
-      "nickname": "Dean\u2019s Staff Social",
-      "status": "Mediated Approved"
-    },
-    {
-      "room": "JH 301 (Class of 1976)",
-      "category": "Collaborative Rooms",
-      "from": "2026-12-18T15:00:00-05:00",
-      "to": "2026-12-18T17:00:00-05:00",
-      "fromDisplay": "3:00 PM",
-      "toDisplay": "5:00 PM",
-      "title": "Commissioning Ceremony",
-      "nickname": "Commissioning Ceremony",
-      "status": "Mediated Approved"
-    },
-    {
-      "room": "JH 514 (Class of 1985)",
-      "category": "Collaborative Rooms",
-      "from": "2026-12-18T15:30:00-05:00",
-      "to": "2026-12-18T17:00:00-05:00",
-      "fromDisplay": "3:30 PM",
-      "toDisplay": "5:00 PM",
-      "title": "Commissioning Ceremony for 2LT Son",
-      "nickname": "Commissioning Ceremony for 2LT Son",
-      "status": "Mediated Approved"
-    }
-  ]
+  "count": 0,
+  "bookings": []
 }
