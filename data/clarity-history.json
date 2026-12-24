@@ -250,5 +250,11 @@
   "sessions": 350,
   "bots": 10,
   "human": 340
+ },
+ {
+  "date": "2026-12-23",
+  "sessions": 102,
+  "bots": 12,
+  "human": 90
  }
 ]
