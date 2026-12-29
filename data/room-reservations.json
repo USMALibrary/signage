@@ -1,20 +1,8 @@
 {
-  "updated": "2026-12-29T06:57:20.600758+00:00",
+  "updated": "2026-12-29T17:53:06.617180+00:00",
   "date": "2026-12-29",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 1,
-  "bookings": [
-    {
-      "room": "JH 314C",
-      "category": "Library Staff Rooms",
-      "from": "2026-12-29T13:00:00-05:00",
-      "to": "2026-12-29T14:00:00-05:00",
-      "fromDisplay": "1:00 PM",
-      "toDisplay": "2:00 PM",
-      "title": "Leadership Meeting",
-      "nickname": "Leadership Meeting",
-      "status": "Mediated Approved"
-    }
-  ]
+  "count": 0,
+  "bookings": []
 }
