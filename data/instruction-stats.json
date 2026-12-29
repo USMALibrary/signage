@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-29T06:56:14.462168+00:00",
+  "updated": "2026-12-29T17:52:41.104485+00:00",
   "calendarId": 20048,
   "today": {
     "date": "2026-12-29",
     "count": 0,
     "sessions": [],
     "next": {
-      "title": "HI105 - ASC Instruction (Shumar)(Doug)(I2)(Cullum Memorial)",
-      "time": "10:35 AM",
-      "date": "2027-01-19",
-      "dateDisplay": "Tue Jan 19",
+      "title": "GE354 - Information Literacy Instruction (Koban)(Erin)(E11)JH514",
+      "time": "1:50 AM",
+      "date": "2027-01-13",
+      "dateDisplay": "Wed Jan 13",
       "status": "upcoming"
     }
   },
@@ -25,8 +25,16 @@
   "upcoming": {
     "startDate": "2026-12-30",
     "days": 180,
-    "count": 11,
+    "count": 12,
     "events": [
+      {
+        "title": "GE354 - Information Literacy Instruction (Koban)(Erin)(E11)JH514",
+        "start": "2027-01-13T01:50:00-05:00",
+        "date": "2027-01-13",
+        "dateDisplay": "Wed Jan 13",
+        "time": "1:50 AM",
+        "location": "JH 514 (Class of 1985)"
+      },
       {
         "title": "HI105 - ASC Instruction (Shumar)(Doug)(I2)(Cullum Memorial)",
         "start": "2027-01-19T10:35:00-05:00",
@@ -98,14 +106,6 @@
         "dateDisplay": "Thu Jan 28",
         "time": "2:55 PM",
         "location": ""
-      },
-      {
-        "title": "HI302 - ASC Instruction (Abenes)(TBD)(G1)(Cullum Memorial)",
-        "start": "2027-04-28T07:40:00-04:00",
-        "date": "2027-04-28",
-        "dateDisplay": "Wed Apr 28",
-        "time": "7:40 AM",
-        "location": "Memorial Room - All Tables"
       }
     ]
   }
