@@ -1,20 +1,8 @@
 {
-  "updated": "2026-12-31T06:04:19.395871+00:00",
+  "updated": "2026-12-31T17:49:34.415726+00:00",
   "date": "2026-12-31",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 1,
-  "bookings": [
-    {
-      "room": "JH 514 (Class of 1985)",
-      "category": "Collaborative Rooms",
-      "from": "2026-12-31T13:00:00-05:00",
-      "to": "2026-12-31T14:00:00-05:00",
-      "fromDisplay": "1:00 PM",
-      "toDisplay": "2:00 PM",
-      "title": "Library Staff",
-      "nickname": "Library Staff",
-      "status": "Mediated Approved"
-    }
-  ]
+  "count": 0,
+  "bookings": []
 }
