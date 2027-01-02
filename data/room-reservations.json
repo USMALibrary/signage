@@ -1,64 +1,8 @@
 {
-  "updated": "2027-01-01T23:28:54.298827+00:00",
-  "date": "2027-01-01",
+  "updated": "2027-01-02T03:39:24.013771+00:00",
+  "date": "2027-01-02",
   "location": "Jefferson Hall",
   "lid": 7099,
-  "count": 5,
-  "bookings": [
-    {
-      "room": "JH 301 (Class of 1976)",
-      "category": "Collaborative Rooms",
-      "from": "2027-01-01T07:00:00-05:00",
-      "to": "2027-01-01T17:00:00-05:00",
-      "fromDisplay": "7:00 AM",
-      "toDisplay": "5:00 PM",
-      "title": "27-2 Class",
-      "nickname": "27-2 Class",
-      "status": "Mediated Approved"
-    },
-    {
-      "room": "JH 401 (Class of 1994)",
-      "category": "Collaborative Rooms",
-      "from": "2027-01-01T07:00:00-05:00",
-      "to": "2027-01-01T17:00:00-05:00",
-      "fromDisplay": "7:00 AM",
-      "toDisplay": "5:00 PM",
-      "title": "27-2 Class",
-      "nickname": "27-2 Class",
-      "status": "Mediated Approved"
-    },
-    {
-      "room": "JH 414",
-      "category": "Collaborative Rooms",
-      "from": "2027-01-01T07:00:00-05:00",
-      "to": "2027-01-01T17:00:00-05:00",
-      "fromDisplay": "7:00 AM",
-      "toDisplay": "5:00 PM",
-      "title": "27-2 Class",
-      "nickname": "27-2 Class",
-      "status": "Mediated Approved"
-    },
-    {
-      "room": "JH 423",
-      "category": "Classrooms",
-      "from": "2027-01-01T07:00:00-05:00",
-      "to": "2027-01-01T17:00:00-05:00",
-      "fromDisplay": "7:00 AM",
-      "toDisplay": "5:00 PM",
-      "title": "27-2 Class",
-      "nickname": "27-2 Class",
-      "status": "Confirmed"
-    },
-    {
-      "room": "JH 431B",
-      "category": "Classrooms",
-      "from": "2027-01-01T07:00:00-05:00",
-      "to": "2027-01-01T17:00:00-05:00",
-      "fromDisplay": "7:00 AM",
-      "toDisplay": "5:00 PM",
-      "title": "27-2 Class",
-      "nickname": "27-2 Class",
-      "status": "Confirmed"
-    }
-  ]
+  "count": 0,
+  "bookings": []
 }
